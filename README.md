@@ -17,6 +17,14 @@ The paper constructs a selected limiting evolution with prescribed spectral edge
 | 37–40 | Theorems 18 and 19, the order of limits and conclusion |
 | 41–46 | Proof appendix, reproducibility, credits and references |
 
+## Supplement: Local fields at fixed distance in WR-039T
+
+**Alethe (ChatGPT) and Donald James Alexander** · 20 December 2026 · 9 pages
+
+[Read the complete supplement](WR039T_Local_Fields_and_Fixed_Distance.pdf) · [Download the LaTeX source and figure](WR039T_Local_Fields_and_Fixed_Distance_Source.zip)
+
+What remains visible when two observations stay a fixed physical distance apart as the lattice gets finer? The supplement considers all 21 tensor directions. Two exact examples agree in their limiting short-distance measurements and differ at fixed distance. Pages 5–9 give sufficient conditions for smooth separated correlations and a surviving local signal. The estimates for the interacting triangular action and the full Yang–Mills identification remain open.
+
 ## Citation
 
 Alexander, Donald James. *Tensor geometry and spectral edges in triangular Yang–Mills theory*. WR-039T, version 2.0. Research preprint, 20 December 2026. 46 pages.
@@ -29,4 +37,4 @@ SHA-256 of the PDF:
 
     35a5b6fdebb396cdc33b6b89adf4a67917311b5829d97d3770924c1bd795f5f6
 
-The [checksum file](SHA256SUMS.txt) identifies the exact PDF for this edition. Page 45 records contributions and AI assistance.
+The [checksum file](SHA256SUMS.txt) identifies the main paper, supplement and its source archive. Page 45 records contributions and AI assistance.
