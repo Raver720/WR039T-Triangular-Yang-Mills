@@ -1,0 +1,674 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage{titlesec,needspace,adjustbox}
+\usepackage[letterpaper,top=.96in,bottom=.94in,left=0.98in,right=0.98in,headheight=23pt,headsep=10pt,footskip=29pt]{geometry}
+\usepackage{amsmath,booktabs,fontspec,xcolor,graphicx,fancyhdr,unicode-math,hyperref}
+\setmainfont{P052}[Path=/usr/share/fonts/opentype/urw-base35/,Extension=.otf,UprightFont=*-Roman,BoldFont=*-Bold,ItalicFont=*-Italic,BoldItalicFont=*-BoldItalic]
+\IfFontExistsTF{IBM Plex Sans}{\setsansfont{IBM Plex Sans}}{\setsansfont{Latin Modern Sans}}
+\setmathfont{Latin Modern Math}
+\definecolor{ink}{HTML}{172D40}\definecolor{teal}{HTML}{006C6A}
+\definecolor{muted}{HTML}{445E70}\definecolor{line}{HTML}{ABBFBE}
+\definecolor{paper}{HTML}{EDF5F3}\definecolor{umber}{HTML}{90411D}
+\hypersetup{pdftitle={Local signals and exact time translations in triangular Yang–Mills theory},pdfauthor={Alethe (ChatGPT) and Donald James Alexander},colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{teal}\bfseries WR-039T\quad\textcolor{muted}{/}\quad Local signals}
+\fancyhead[R]{\sffamily\small\color{muted}Triangular action\quad / \quad 20 December 2026}
+\fancyfoot[L]{\sffamily\small\color{muted}Alethe (ChatGPT) \quad\textcolor{line}{/}\quad Donald James Alexander}
+\fancyfoot[R]{\sffamily\bfseries\color{teal}\thepage\enspace/\enspace 30}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{line}\leaders\hrule height .6pt\hfill}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4.5pt}\setlength{\emergencystretch}{1.6em}
+\raggedbottom\linespread{1.032}
+\newcommand{\pg}[3]{\clearpage\pdfbookmark[1]{#2}{#3}{\sffamily\bfseries\small\color{teal}#1\par}\vspace{3pt}{\sffamily\bfseries\color{ink}\fontsize{19}{22}\selectfont\raggedright\hyphenpenalty=10000 #2\par}\vspace{4pt}}
+\newcommand{\sub}[1]{\par\smallskip{\sffamily\bfseries\large\color{teal}#1\par}\nopagebreak}
+\newcommand{\lead}[1]{\par\textbf{\sffamily \sffamily\color{teal}#1}\enspace}
+
+\begin{document}\color{ink}
+\setlength{\abovedisplayskip}{7pt}\setlength{\belowdisplayskip}{7pt}
+\newcommand{\headp}[2]{\clearpage{\color{teal}\sffamily\small\bfseries#1\par}\vspace{2pt}{\sffamily\bfseries\color{ink}\fontsize{18}{21}\selectfont\raggedright #2\par}\smallskip}
+\newcommand{\C}{\mathbb C}\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\dd}{\,d}
+\newcommand{\fin}{\hfill\(\mdlgwhtsquare\)}
+\newcommand{\prop}[1]{\par\smallskip{\sffamily\bfseries\color{teal}#1}\enspace}
+\newcommand{\src}[1]{{\small\color{muted}#1\par}}
+\newcommand{\boxend}[1]{\par\medskip\noindent\colorbox{paper}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\vspace{3pt}\hspace{4pt}\begin{minipage}{.97\linewidth}#1\end{minipage}\vspace{4pt}}}\par}
+
+
+
+
+\pg{WR-039T \quad / \quad MATHEMATICAL PHYSICS}{Local signals and exact time translations in triangular Yang–Mills theory}{overview}
+\textbf{Alethe (ChatGPT) and Donald James Alexander}\par
+\src{Research preprint \quad / \quad 20 December 2026 \quad / \quad Triangular transfer series}
+\lead{Abstract.} Does a local curvature signal come entirely from the decay rate used to set the scale of a triangular lattice? Under the fixed-patch hypotheses of [1] on a branch with $\beta_n\to\infty$, the answer is no. For the original six-triangle $SU(2)$ component, the number of visible positive transfer values grows without bound. An observable suppressing the tuned energy remains strictly positive on each sufficiently fine mesh. A growing-block argument gives $\log D_n=o(N)$ for that filtered signal, still allowing $D_n\to0$.
+
+We construct an exact insertion for the time generator on one bond between whole rows. It gives derivatives of all fixed orders, independently of where the bonds are placed in an empty time interval. We also show why replacing that generator by a finite list of shifts cannot in general give an exactly conserved local divergence.
+
+\boxend{\textbf{A quantitative distinction.} For a point correlation with one specified plane of rotation symmetry, the sharp normalized lower bound at $m=1$, $T=\sqrt3$ is $0.1466532791\ldots$. For the full tensor mass-shell representation specified on page 20 we obtain a separate bound of $5/14$. These are tests of candidate limits, not measured lattice fractions.}
+\sub{How the results fit together}
+\lead{Pages 2–6.} We give the conditional mass-gap proof, then show what the original local reading detects on the refining sequence. The coupling estimate uses winding loops only to control the scale.
+\lead{Pages 7–11.} For H1 we derive common time evolution, compactness and growth criteria for separated products. We evaluate the growth estimate for the short-distance tensor hierarchy.
+\lead{Pages 12–21.} For H2 we compare boundary translations with the exact time generator, then connect the local signal to a spatial average by an integral transform with an explicit error.
+\lead{Pages 22–30.} The growing-block estimate yields subexponential decay control for the uncapped reading, conditional on the stated inputs. Checks and limitations follow.
+
+\src{Status. The conditional implication in [2] is retained. A common four-dimensional field construction and its Yang–Mills identification are open here. This paper does not claim a solution of the Millennium problem.}
+
+\pg{FOUNDATIONS \quad / \quad THE PHYSICAL CLOCK}{The original triangular action}{sec1}
+In each of two orthogonal planes choose unit lattice axes meeting at $120^\circ$. Write the pairs as $(b_1,b_2)$ and $(b_3,b_4)$. The sum in each pair is also a unit vector. Store links along the four axes and the two sums. Reversing a link takes its group inverse. With normalized Haar measure, plaquette holonomy $U_f$, and representation $\rho$ of dimension $d$, use weight $e^{-\beta S}$ with
+
+\[
+S=\sum_f w_f\left(1-\frac{\operatorname{Re}\operatorname{tr}\rho(U_f)}{d}\right),
+\qquad w_{\mathrm{triangle}}=4,\qquad w_{\text{mixed square}}=\tfrac23.
+\]
+On a spatial row of period $L$ in three directions, let $K_\beta(A,B)$ be the slab kernel between rows $A,B$. Integrate over the crossing links and count end-row faces with half weight. All statements about centering below remove the stationary constant, equivalently the leading positive vector before stationary conjugation.
+
+\textbf{Why two steps.} Slab reversal and the row translation $U$ by $b_3$ give $K_\beta^*=K_\beta U=U K_\beta$ [1, §5.1]. The aligned positive transfer is unitarily equivalent to $K_\beta K_\beta^*/\|K_\beta\|^2$. Its centered norm is
+
+\[
+r_L(\beta)=\left(\frac{\sigma_2(K_\beta)}{\sigma_1(K_\beta)}\right)^2 .
+\]
+The displacement $h(b_3+2b_4)$ is orthogonal to the row and has length $\sqrt3\,h$. This fixes the physical clock used in both hypotheses.
+
+\sub{A uniform bound at one physical time}
+Put $N=2^n$, $h_n=1/N$, $L_n=4N^2$, $T=\sqrt3$ and $\delta_n=T/N$. The spatial period in physical units grows as $4N$. Choose
+
+\[
+\beta_n=\min\{\beta\geq0:r_{L_n}(\beta)\geq e^{-m\delta_n}\}.
+\]
+At zero coupling the kernel is constant, so $r_L(0)=0$. At each fixed $L$, continuity follows from operator norm continuity of the kernel, and $r_L(\beta)\to1$ by the common positive leading asymptotic of the first two singular values [1, Theorem 5 and Appendix A]. Thus the threshold is attained with equality. No monotonicity or uniform asymptotic in $L$ is used.
+
+For the centered transfer $P_n$ at this crossing, positivity and the spectral theorem give
+
+\[
+0\leq P_n^N\leq e^{-mN\delta_n}I=e^{-mT}I.
+\]
+\sub{Notation for the rest of the paper}
+Suppress $n$ on $h,L,\delta$ when unambiguous. Set $c=b_3$, $u=b_4$, $e=c+2u$, $B_n=P_n^N$, and $b=e^{-mT}$. The full stationary transfer $\widehat P_n$ includes constants. Its centered restriction is $P_n$. The Hamiltonian of the mesh is $-\delta^{-1}\log P_n$ on the positive spectral subspace. At any strictly positive delay the kernel of $P_n$ contributes zero.
+
+\pg{FOUNDATIONS \quad / \quad CONDITIONAL THEOREM}{Both bounds on the local gap}{theorem}
+Fix a compact connected simple group, a faithful finite-dimensional unitary representation and $m>0$. Use the same action, first crossings, subsequence and field normalizations throughout.
+
+\lead{H1. Compatible reconstruction.} Gauge-invariant curvature polynomials and composites involving covariant derivatives have joint Euclidean limits with the regularity, growth, symmetry, covariance, reflection positivity and clustering needed for relativistic local reconstruction. Centered strict-future words generate a dense domain off the vacuum. Reflected pairings converge with the same physical time translations as the lattice. The Hamiltonian is nonnegative.
+\lead{H2. Yang–Mills identification.} These fields realize the quantum Yang–Mills observables, including the correctly normalized stress tensor generating translations, the required operator products and asymptotically free short-distance behavior. At least one connected correlation of order two or higher is nonzero off the coincidence diagonals.
+
+\prop{Conditional theorem [2].} Under H1 and H2 the local theory is nontrivial and
+\[
+ 0<m\le\Delta_{\mathrm{loc}}:=\inf\operatorname{spec}(H_{\mathrm{loc}}|_{\Omega^\perp})<\infty .
+\]
+\lead{Proof.} For a centered future word $F_n$ put $v_n=\E[F_n\mid R_0]$, conditioning on the cut row. Reflection $\Theta$ includes the adjoint, link reversal and tensor signs once. Conditional independence on the two sides gives [1, (S18)]
+\[
+ \E[(\Theta F_n)\tau_{je}F_n]=\langle v_n,P_n^j v_n\rangle.
+\]
+At $j=2N$ this is at most $b$ times its value at $j=N$. Under H1 let $S_t=e^{-tH_{\mathrm{loc}}}$. On the corresponding dense set of centered states $v$ we have $\langle x,S_T x\rangle\le b\|x\|^2$ for $x=S_{T/2}v$. This image is dense because $S_{T/2}$ is bounded, self-adjoint and injective. Spectral calculus gives the lower bound.
+
+Take the least nonzero separated connected order from H2. Rotate a support point to distinct times, transforming the tensor labels as well. Product tests in small ordered neighborhoods detect a nonzero value $z$ by test-function density. Split the earliest test from the others by an empty interval $s>0$. All smaller connected blocks of size at least two vanish there. Centering cancels the singleton product. For the reflected centered states $a,w$ at the cuts,
+\[
+ 0<|z|=|\langle a,S_s w\rangle|\le\|a\|\|w\|e^{-s\Delta_{\mathrm{loc}}} .
+\]
+The centered space is nonzero and $\Delta_{\mathrm{loc}}\le s^{-1}\log(\|a\|\|w\|/|z|)$. No minimum signal size or equality with the tuned energy is required.\fin
+
+\pg{THE ORIGINAL READING}{One component sees arbitrarily many rates}{rank}
+For the defining $SU(2)$ representation use the one-row reading of [1, (S9)]:
+\[
+ u_n=G_{12,12}-\E G_{12,12},\qquad Y_n=\beta_n u_n,\qquad
+ d\mu_n(x)=\langle Y_n,E_{P_n}(dx)Y_n\rangle .
+\]
+In [1, (S9)], $\beta G$ is the Gram matrix of the six weighted curvature components. In the $12$ component only the six incident triangles of the first plane contribute. This is a single row. Here $E_{P_n}$ is the spectral resolution. We use [1, Theorem 12, (S9)–(S11)] on a branch with $\beta_n\to\infty$: joint convergence on fixed patches, uniform integrability of $Z_n=\beta_n G_{12,12}\ge0$, and the Gaussian covariance tail
+\[
+ g(j)=\frac{3}{8\pi^4}(\sqrt3\,j)^{-8}+O(j^{-9}).
+\]
+\prop{Proposition 1.} For fixed integers $r\ge1$, $\ell\ge0$ and any $\epsilon>0$, eventually
+\[
+ \left[\int x^{\ell+i+j}\,d\mu_n\right]_{i,j=1}^{r}
+ \succeq G_{r,\ell}-\epsilon I,\qquad G_{r,\ell}=[g(\ell+i+j)]_{i,j=1}^{r}\succ0. \tag{1}
+\]
+In particular no fixed finite list of positive transfer values exhausts the reading on all sufficiently fine meshes.
+
+\lead{Proof.} Write $f_{n,A}=\min(Z_n,A)-\E\min(Z_n,A)$. For vectors $v,w$ let $H_n(v,w)$ have entries $\langle P_n^i v,P_n^\ell P_n^j w\rangle$ for these indices. The nonnegative matrix $H_n(Y_n-f_{n,A},Y_n-f_{n,A})$ gives
+\[
+ H_n(Y_n,Y_n)\succeq H_n(Y_n,f_{n,A})+H_n(f_{n,A},Y_n)-H_n(f_{n,A},f_{n,A}).
+\]
+For fixed $A$ all entries on the right converge: only one factor is ever unbounded and the other is bounded. Truncate that one factor and use uniform integrability. In the Gaussian limit let $A$ increase; the centered clips converge in $L^2$. The right side tends to $G_{r,\ell}$. Choose $A$ first, then $n$. Entry convergence controls the operator norm in this fixed dimension.
+
+The Gaussian sequence $g$ is a moment sequence on $[0,1]$: pass to weak limits first for each cap and then as $A$ increases, using bounded masses in each passage. A finite positive support would give either a nondecaying atom at one or an exponentially decreasing tail. Both contradict the displayed asymptotic. Every nonzero polynomial $\sum_{i=1}^r a_i x^i$ is therefore nonzero on a set of positive measure in $(0,1]$. This proves strict positivity; $r$ independent powers require at least $r$ distinct positive support points.\fin
+
+\src{This extends the scalar clipping argument in the weak-signal note to matrices. In particular it does not assume convergence of native fourth moments, or that the measured variance stays bounded after scaling.}
+
+
+\pg{THREE FIXED PHYSICAL DELAYS}{Removing the tuned energy}{filter}
+\prop{Corollary 2.} Keep Proposition 1's assumptions and write
+\[
+ C_n(t)=\int_{(0,1]} x^{t/\delta}\,d\mu_n(x)\quad(t>0),\qquad c_{j,n}=C_n(jT).
+\]
+For any fixed $r$, the matrix $[c_{1+i+j,n}]_{i,j=0}^{r-1}$ is positive definite eventually. This still holds after deleting any fixed number $d$ of distinct energies, even if their locations change with $n$.
+
+\lead{Proof.} Apply (1) with size $r+d$. At least $r$ positive points remain. The map $x\mapsto y=x^N$ is injective there. The quadratic form after deletion integrates $y|p(y)|^2$ with $\deg p<r$; this cannot vanish for a nonzero polynomial.\fin
+
+In particular $c_{1,n}c_{3,n}-c_{2,n}^2>0$. With the tuned energy removed by a zero at $b$,
+\[
+ D_n=b^2c_{1,n}-2bc_{2,n}+c_{3,n}
+     =\int x^N(b-x^N)^2\,d\mu_n(x)>0. \tag{2}
+\]
+This is the squared norm of $B_n^{1/2}(bI-B_n)Y_n$. The zero mode of $P_n$ and the entire eigenspace at $b$ contribute nothing. Dividing by $\beta_n^2$ gives strict positivity for $u_n$ itself.
+\sub{How much control is uniform?}
+For any $d$ deletions $\lambda_1,\ldots,\lambda_d\in[0,1]$ put $p(x)=x\prod_{j=1}^d(x-\lambda_j)$. The coefficient vector has norm at least one and $|p(x)|\le x$ on $[0,1]$. Thus for each \emph{fixed} $k\ge2$, (1) with $\ell=k-2$ yields
+\[
+ \int_{\{x\notin\{\lambda_j\}\}}x^k\,d\mu_n(x)
+ \ \ge\ \tfrac12\lambda_{\min}(G_{d+1,k-2})>0
+\]
+eventually, uniformly over the deletions. In (2) the delay is $N$, not a fixed $k$. The map $x\mapsto x^N$ can compress distinct values arbitrarily close to zero.
+
+\boxend{\textbf{A countercheck.} Push a positive density proportional to $(1-x)^7$ on $[0,1]$ through $x\mapsto xe^{-m\delta-\sqrt\delta}$. Its fixed moments tend to a sequence with the same tail exponent eight. Every finite Hankel matrix above is strictly positive, yet $C_n(2T)/C_n(T)\le e^{-mT-T/\sqrt\delta}\to0$. An orthogonal mode at $e^{-m\delta}$ can set the exact global norm. This is a spectral example, not the gauge action.}
+
+
+\pg{A FINITE-MESH RATE ESTIMATE}{How rapidly can the filtered signal vanish?}{rate}
+\prop{Proposition 3.} In defining $SU(2)$, taking [1, Theorem 11] as input, the first crossings satisfy $\beta_n=O(L^4)=O(N^8)$. On the branch of Proposition 1 the signal (2) satisfies
+\[
+ \lim_{n\to\infty}\frac{\log D_n}{N\log N}=0. \tag{3}
+\]
+The same limit holds after dividing $D_n$ by $\beta_n^2$.
+\lead{Proof of the coupling bound.} Consider a subsequence with $\beta_n/L^4\to\infty$. By (S4), for every face type $\E\Phi(U_f)\le C/\beta_n$ where $\Phi(V)=1-\operatorname{tr}(V)/2$. For a product of $a$ conjugated face holonomies or inverses, telescoping the unitary factors and squaring gives expected cost at most $Ca^2/\beta_n$, since $\|I-V\|_F^2=4\Phi(V)$.
+
+At one row base take the two straight holonomies $A,B$ around the periodic directions of the first plane. Put $x=\operatorname{tr} A/2$, $y=\operatorname{tr} B/2$, $z=\operatorname{tr}(AB)/2$. Each is centered: a flat central sign across either seam (including diagonal crossings) preserves every face and Haar law, and flips the corresponding winding. The stationary law inherits the symmetry from finite cylinders. The $SU(2)$ trace identity gives
+\[
+ 1-\tfrac12\Phi(ABA^{-1}B^{-1})=x^2+y^2+z^2-2xyz\le 2(x^2+y^2+z^2).
+\]
+Indeed $A^{-1}=2xI-A$ and likewise for $B$; expand and use $(AB)^2=2zAB-I$. The commutator bounds a lifted $L\times L$ parallelogram of $2L^2$ triangles. Remove faces successively, transporting each to the base. Its expected cost is $O(L^4/\beta_n)=o(1)$, so the variance sum is bounded below.
+
+Comparing each loop with its next aligned translate uses three strips along $u,u,c$, at most $6L$ mixed squares. Conjugate the endpoint to the initial base. Squared trace changes are therefore $O(L^2/\beta_n)$ in expectation. The stationary Dirichlet form is half this expectation. Summing on the three centered tests gives $1-e^{-m\delta}\le C L^2/\beta_n$, impossible since the left side has order $L^{-1/2}$.\fin
+
+\lead{Proof of (3).} With $\lambda=e^{-m\delta}$, $b-x^N\ge b(\lambda-x)$ for $0\le x\le\lambda$. Put $d\nu=(\lambda-x)^2d\mu_n$. Its mass is $O(N^8)$ by bounded $G_{12,12}$ and bounded $\E Z_n$. For each fixed $k\ge2$, (1) gives $\int x^k d\nu\ge c_k>0$. Jensen yields $D_n\ge b^2 c_k^{N/k}(C N^8)^{1-N/k}$. The lower log limit is at least $-8/k$ for every $k$; the upper follows by polynomial mass. Dividing by $\beta_n^2$ changes the logarithm by $O(\log N)$.\fin
+
+\boxend{\textbf{Scope of (3).} This excludes decay as fast as $N^{-\alpha N}$ for fixed $\alpha>0$. It permits ordinary exponential decay in $N$. The winding loops bound the coupling; the observable in (3) is still the original local component. No winding loop serves as a local witness.}
+
+\pg{H1: TIME EVOLUTION}{One limit for a family of local words}{time}
+For each of countably many centered future words let $v_{i,n}$ be its conditional mean on the reflection row. Include the chosen field gains. The stationary identity [1, (S18)] identifies its delayed reflected pairings with transfer matrix elements.
+
+\prop{Proposition 4.} Suppose only that for every $i$ and every $a_j=T/2^j$, $j\ge1$,
+\[
+ \sup_n\langle v_{i,n},B_n^{a_j/T}v_{i,n}\rangle <\infty . \tag{4}
+\]
+Then one subsequence gives all mixed positive-delay limits, with all time derivatives away from delay zero. On the resulting space of positively translated words there is a strongly continuous semigroup of positive self-adjoint operators of norm at most $e^{-mt}$. No common bound on the undelayed norms is needed.
+
+\lead{Proof.} On $[0,b]$ take matrix measures
+\[
+ d\Sigma^{j,n}_{ik}(y)=y^{a_j/T}\langle v_{i,n},E_{B_n}(dy)v_{k,n}\rangle .
+\]
+Positivity and (4) bound each entry in total variation by the geometric mean of its two diagonal masses. Compactness and a diagonal subsequence give weak limits for all indices. The relation
+\[
+ d\Sigma^{j}=y^{(a_j-a_{j+1})/T}d\Sigma^{j+1}
+\]
+passes to the limit. In particular none has an atom at zero. On $(0,b]$ undo the weight to obtain a single positive matrix measure $\Sigma$, locally finite entry by entry.
+
+For $t>0$ choose $a_j<t$. Integration against $y^{(t-a_j)/T}$ gives the limit $C_{ik}(t)=\int y^{t/T}d\Sigma_{ik}$. The same proof works with $(T^{-1}\log y)^p$ multiplying the kernel: the product extends continuously by zero. Uniformity on compact time intervals follows by compactness of these kernels in the uniform norm. Rounding to aligned times gives the same limit.
+
+Give symbols $(i,s)$ for $s>0$ the Gram form $C_{ik}(s+t)$ against $(k,t)$. Quotient null vectors and complete. The shift $s\mapsto s+u$ acts in this form by multiplication by $y^{u/T}$; its norm is at most $b^{u/T}$. Positivity, symmetry and strong continuity follow by integration on finite sums, then density.\fin
+
+\boxend{\textbf{Application.} (4) is automatic for uniformly bounded words. A word admitting a fixed earlier preparation still in the strict future is itself a positive translate, provided that preparation is included. This recovers its norm from a separated pairing. The space can be zero; (4) for the required renormalized hierarchy and four-dimensional covariance are not presumed.}
+
+\pg{H1: GROWTH AWAY FROM COINCIDENCES}{A bound using connected correlations}{growth}
+Here is a sufficient growth estimate that does not bound insertions between arbitrary states. Work first with a Euclidean-covariant, off-diagonal hierarchy of connected tensor measures $K_p$ in orthogonal representations. Let $X=(x_1,\ldots,x_p)\in(\R^4)^p$ and define
+\[
+ \tau=\min(1,\min_{i<j}|t_i-t_j|),\quad d=\min(1,\min_{i<j}|x_i-x_j|),\quad
+ W_p=(1+|X|^2)^{-cp/2}.
+\]
+Use $\tau=d=1$ for one point. Use the tensor Hilbert norm for variation, or the scalar version for a fixed finite list of components with the corresponding dimension factor.
+
+\prop{Proposition 5.} Suppose for integers $a,c\ge0$, $q\ge1$ and some $A$,
+\[
+ \int_{\tau>0}\tau^{qp}W_p\,d|K_p|\le A^p(p!)^a. \tag{5}
+\]
+Then for full moments $S_p$ the same bound holds with exponent $a+1$. Moreover
+\[
+ \int_{d>0}d^{qp} W_p\,d|S_p|\le 2(2p^2)^{qp}A^p(p!)^{a+1}. \tag{6}
+\]
+\lead{Proof.} In a partition term the full weight is at most the product of block weights. Integrate the tensor product by blocks. The block factorials multiply to at most $p!$ before taking power $a$. At most $p!$ partitions occur: write each block in increasing order as one cycle of a permutation.
+
+For a uniform time axis on the unit sphere in four dimensions, projection onto a fixed unit vector has density $2\sqrt{1-z^2}/\pi$. The probability of absolute projection below $1/(2p^2)$ is at most $2/(\pi p^2)$. A union bound over pairs gives probability greater than $1/2$ of $\tau\ge d/(2p^2)$. Average the first bound over axes and use rotation invariance of the variation to get (6).\fin
+\sub{Use on tests vanishing at collisions}
+For a Schwartz test flat on all diagonals, Taylor expansion to the closest pair collision bounds its value by $d^{qp}$ times derivatives through order $qp$, up to an exponential-in-$p$ constant. Only the two points move. Where $d=1$ use the test itself. The displacement is bounded, so changing $W_p$ costs at most another exponential. Since $p^p\le e^p p!$, (6) gives a factorial bound with derivative order and weight exponent linear in $p$.
+
+\src{This is a growth estimate on separated tests. It assumes covariance, and supplies neither the rotation identity nor a field identification. It requires no choice of values on a collision diagonal.}
+
+
+\pg{H1 \quad / \quad A SUFFICIENT CRITERION}{One rotation test at long time separations}{long}
+Use one countable family of calibrated tensor multiplets, closed under adjoint and reflection, with shrinking support radii and translation-equivariant lattice representatives. Take full moments as grid measures with the aligned cell volume in each slot. Assume exact covariance under the first-plane rotation $A$ by $60^\circ$ and time reversal $J$, with the tensor actions included. Write $\mathcal U$ for tuples with distinct times.
+
+\prop{Long-gap criterion.} Suppose (5) holds uniformly for the connected grid measures, using an exhaustion of the expanding physical domain. Fix \emph{any} $a>0$. Put $v=(\epsilon_3+\sqrt3\,\epsilon_4)/2$ in the orthonormal frame. Let $B$ send $\epsilon_1$ to $v$, $v$ to $-\epsilon_1$, fixing their orthogonal complement. Require weak covariance of the full moments under $B$ only on compact tests where \emph{both} time orders have all gaps greater than $a$. That is, the difference of the original integral and the rotated integral, transforming all labels and tests, tends to zero. Each uses its own grid.
+
+Then a common subsequence has limits on $\mathcal U$ with a unique real analytic, Euclidean-covariant extension from that subsequence to all distinct points. Strict reflected words retain the transfer clock and positivity. No weak rotation tests at arbitrarily small gaps are required. We prove this sufficient reduction here and on the next page; we do not assume it holds for the interacting fields.
+\sub{1. Extraction and analytic shifts}
+The partition argument of page 8 bounds full variation on compact strict patches. Extract all orders and labels there by diagonal weak convergence. Symmetry and translations pass by ordering and rounding. Take a product of compact tests in successive disjoint time bands. Slide any suffix together in time. Cut inside the preceding gap, leaving a strip of width $\ell_n\delta>2g>0$. The pairing interpolates as
+\[
+ \langle u_n,\widehat P_n^{\,\ell_n+z/\delta}w_n\rangle,\qquad \operatorname{Re}z>-g .
+\]
+The spectral power vanishes at zero. Each cut vector has squared norm a reflected pairing on a compact strict patch. Thus the expression is bounded by a constant times the product of the test sup norms, independent of oscillations. On real displacements near zero, aligned rounding and the variation bound give the limiting translated integral. Normal families and uniqueness give analyticity there. Varying the cut continues it until a time gap closes. A whole-word shift uses stationarity. Cauchy estimates for the $k$th suffix derivative cost at most $C k!g^{-k}$ times the same sup norms on a smaller patch.
+
+\pg{H1 \quad / \quad PROOF OF THE LONG-GAP CRITERION}{From the long cone to arbitrary directions}{cone}
+\lead{2. A circle of rotations.} In $\operatorname{span}(\epsilon_1,\epsilon_2,v)$ the rotation $R=A^2B$ has trace $-1/2$ and axis $(\sqrt3,-1,\sqrt3)/\sqrt7$. Hence $2\cos\gamma=-3/2$, excluding finite order by algebraic integrality. The projection of $\epsilon_4$ onto the fixed space has squared norm $1/4+(3/4)(3/7)=4/7$. Thus $\epsilon_4\cdot R^k\epsilon_4\ge1/7$ for every $k$.
+
+Take each successive separation with $\Delta t>14a$ and spatial length below $\Delta t/14$. Every power preserves order with gaps greater than $a$; intermediate $B$ steps do too since $A$ preserves time. Passing through finite powers and then their closure gives the full circle on this cone. Conjugates by $A$ span its three-dimensional rotation algebra (the axis has both axial and transverse parts). Time reversal gives the corresponding algebra with $Jv$. Together they generate all rotations as in [1, Proposition 16].
+
+\lead{3. Analyticity within each order.} Each infinitesimal covariance defect vanishes on this cone. On a product test the defect is a sum of derivatives and coordinate multiples, analytic under suffix slides by step 1. Enlarge successive gaps until the entire support is inside the cone. With other gaps fixed, analytic uniqueness removes the last enlargement, then the preceding ones. This argument applies to open intervals of all enlarged gaps. Thus the local rotation identities hold throughout each strict order.
+
+Choose four nearby independent time axes by those identities. The corresponding suffix derivatives form a basis of $4p$ directions. On a smaller rectangle localize by product cutoffs equal to one there, with derivatives of order $j\le k$ bounded by $(Ck)^j$ (convolve slightly enlarged indicators with $k$ mollifiers of radius $c/k$). Apply the step 1 derivative estimates to cutoff Fourier phases and use Leibniz. The localized transform is bounded by $C(C'k/|\xi|)^k$ and by $C$. Fourier inversion with $k=l+4p+1$ gives derivative bounds $C_1^{l+1}l!$, hence real analyticity.
+
+\lead{4. Across orders.} For fixed orders before and after $B$ the allowed tuples form a convex open set. Dilating any such tuple gives an open subset satisfying the long-gap test. The analytic covariance defect therefore vanishes on the whole set. For a word in $A,J,B$ first avoid intermediate time ties, then use continuity at both strict endpoints. The generated group is dense by step 2. This gives compatible pullbacks to rotated strict patches covering the distinct tuples. Continuity supplies all rotations, and $J$ supplies reflection. The case of one point follows by stationarity.\fin
+
+\pg{H1: EVALUATING THE ESTIMATE}{Growth for the short-distance tensor fields}{wick}
+Take the capped tensor $s_n^4 X_D$ of [1, Proposition 13], where $X_D$ is the centered contraction with the positive Gram matrix $\beta G$ scaled down when necessary to keep its trace at most $s_n$, with symmetric $6\times6$ label $D$, $\|D\|_F\le1$. On its diverging-coupling branch the limiting shape fields are centered Gaussian quadratics, with $g=\dim G$ colors. Each cross contraction at difference $z$ has matrix
+\[
+ \frac{\Lambda^2 J_z}{4\pi^2|z|^4},\qquad J_z=I-2zz^\top/|z|^2 .
+\]
+Here $J_z$ denotes a reflection, distinct from the boundary response on the next page. The matrix in the numerator is orthogonal. With two contractions the coefficient is $2g/(4\pi^2)^2=g/(8\pi^4)$, as in (S12).
+
+\prop{Calculation.} At order $p\ge2$, a connected pairing is one cycle of the $p$ quadratic vertices. For $p\ge3$ there are $(p-1)!/2$ unoriented cycles and two leg choices at each vertex. For $p=2$ the two possible pairings give the same formula $2^{p-1}(p-1)!$. Each cycle forces one common color. Its remaining trace has modulus at most one, by two Hilbert–Schmidt bounds and operator norms for the other factors. Since every cross distance is at least $\tau$,
+\[
+ \tau^{4p}|K_p(D_1,\ldots,D_p)|\le \frac{g\,2^{p-1}(p-1)!}{(4\pi^2)^p}.
+\]
+In (5) take $q=4$, $c=6$. Radial integration in $4p$ dimensions gives
+\[
+ \int_{\R^{4p}}(1+|X|^2)^{-3p}dX
+ =\pi^{2p}\frac{(p-1)!}{(3p-1)!}.
+\]
+Thus the componentwise integrated bound is $g[(p-1)!]^2/[2^{p+1}(3p-1)!]$. Going to all 21 orthonormal component labels costs at most $21^{p/2}$. The centered one-point function is zero. This proves (5) for this entire shape hierarchy.
+\sub{An estimate in physical coordinates}
+For the same capped fields multiplied by $h^{-4}$ in place of $s_n^4$, the trace cap gives a pointwise bound $2h^{-4}s_n\le2h^{-9/2}$. Wherever $\tau\le\sqrt h$, any $p$-point moment times $\tau^{10p}$ is at most $2^p h^{p/2}$. With the weight above, this strip contributes zero in the limit for each fixed order using cell interpolation.
+
+\boxend{The first calculation uses distances of order $s_nh\le\sqrt h$ in physical units. The second suppresses a thin strip with a stronger weight. Neither bounds the full physical hierarchy outside that strip.}
+
+\pg{H2: NESTED BOUNDARIES}{Repeated translations on the original action}{shell}
+Use the shift and Haar refresh of [1, Proposition 10], now for the aligned vector $e=c+2u$. Work in a finite embedded region $B$ of base sites. For each stored link slot with base $x\in B$ read the slot at $x+e$ if that base is in $B$, and independent Haar data otherwise. Leave the exterior unchanged. Call the averaging operator $U_B$. For product Haar adjoint $U_B^*$ and Gibbs density $w$ put
+\[
+ R_B=w^{-1}U_B^*w,\qquad J_B=(R_B-1)/\delta .
+\]
+\lead{Support.} The slot map is injective on retained slots. Its adjoint reads from $x-e$ and refreshes the unmatched initial slots. In $U_B^*w$, every deep interior face becomes the translated face of the same weight; all exterior faces untouched by the change are identical. Reindex the interior product before cancellation against $w$. Only faces within a bounded number of lattice steps of the boundary, and their shifted images, remain. The refreshed integrations touch only that collar. This proves collar support, not a decomposition into point densities. Conditional Gibbs integration gives the same formula on the stationary cylinder.
+
+For exterior $G$ and interior $F$ whose shift stays inside, adjunction yields
+\[
+ \E[J_BFG]=\delta^{-1}\E[(\tau_e F-F)G],\qquad
+ \E[R_B\mid\text{exterior}]=1. \tag{7}
+\]
+The second identity follows by setting $F=1$. The construction uses stored slots; gauge-invariant pairings can be averaged over gauge transformations after forming the product.
+
+\prop{Proposition 6.} Let $B_1\subset\cdots\subset B_p$ have collars separated so each later collar is outside every earlier region. Keep $G$ outside $B_p$, and all translates through $p$ steps of $F$ inside $B_1$. Then
+\[
+ \E\!\left[FG\prod_{i=1}^p J_{B_i}\right]
+  =\delta^{-p}\sum_{j=0}^p(-1)^{p-j}\binom{p}{j}\E[(\tau_{je}F)G].\tag{8}
+\]
+\lead{Proof.} Apply (7) to the innermost region first. Every remaining collar is an exterior factor. Repeat outwards and expand the difference. Conditioning in the same order gives $\E\prod_i|R_{B_i}-1|\le2^p$ because $R_B$ is nonnegative with conditional mean one.\fin
+
+\src{For fixed order the regions can be chosen with fixed positive physical gaps. This extends the single displacement in [1, (S3)]. Powers of one density ratio are not a substitute for nesting.}
+
+
+\pg{H2: THE SAME READING}{Bounds for every order}{bound}
+Take $F$ to be the earlier centered row reading, $G$ its later copy at distance $t=k\delta>0$, both with the same real gain. Write $C_n(t)=\int e^{-tE}d\rho_n(E)$, where $E=-\delta^{-1}\log x$ for $x>0$. The filter in (2) uses the same correlation at three different delays. For a reflected word instead of a row reading, use the additional delay between cuts and the corresponding conditional row means as in (S18).
+
+\prop{Proposition 7.} When $k>p$ and the supports allow (8), its left side is
+\[
+ A_{p,n}(t)=\int e^{-tE}\left(\frac{e^{\delta E}-1}{\delta}\right)^p d\rho_n(E).
+\]
+For $0<s<t-p\delta$,
+\[
+ m^p C_n(t)\ \le\ A_{p,n}(t)\
+ \le \left(\frac{p}{\mathrm e(t-s-p\delta)}\right)^p C_n(s). \tag{9}
+\]
+\lead{Proof.} Moving the earlier reading forward decreases separation, so (8) replaces $t$ by $t-j\delta$. The binomial formula gives the integral. The lower bound uses $E\ge m$ and $e^z-1\ge z$. For the upper bound use $(e^{\delta E}-1)/\delta\le E e^{\delta E}$ and maximize $E^p e^{-(t-s-p\delta)E}$.\fin
+
+For the $SU(2)$ reading in Proposition 1 the left bound is strictly positive at $t=T$ on sufficiently fine meshes. A uniform bound on $C_n(T/2)$ controls every fixed order there. On a subsequence as in Proposition 4,
+\[
+ \lim_n A_{p,n}(T)=(-1)^p C^{(p)}(T).
+\]
+Indeed, after putting $e^{-sE}$ into the measures, the remaining kernels converge uniformly on bounded energy intervals. Their tails are bounded by $E^p e^{-(T-s)E/2}$ for fine meshes. This justifies taking the limit of the differences rather than assuming a derivative of the limit.
+\sub{What a single boundary controls}
+When $C_n(T)>0$ put $r_n=A_{1,n}(T)/C_n(T)$. Weight the energy measure by $e^{-TE}/C_n(T)$. Then $1+\delta r_n$ is the mean of $e^{\delta E}$. Convexity of $x\mapsto x^{-a/\delta}$ shows, for $a>0$,
+\[
+ \frac{C_n(T+a)}{C_n(T)}\ge(1+\delta r_n)^{-a/\delta}\ge e^{-a r_n}.
+\]
+Thus a uniform upper bound on this measured response per unit signal would retain positive normalized correlations at every later fixed time. The rate bound on page 6 does not supply that upper bound.
+\sub{Which translation statement has been proved?}
+On smooth test functions the differences move to the tests by summation by parts. A family of separated distributional limits therefore has the corresponding translation responses. This does not establish equality with a flux of a local tensor. In fact (7) gives zero when all tested fields are exterior. A boundary shrunk around an empty point cannot by itself reproduce a nonzero separated stress correlation.
+
+\pg{H2 \quad / \quad THE TIME GENERATOR}{An exact charge on one bond between rows}{logcharge}
+\prop{Theorem A.} At a fixed mesh let $\pi$ be the stationary row law and $p(a,b')$ the transition density of the full aligned chain with respect to $\pi$. There is a real symmetric insertion $Q_n$ on two consecutive whole rows. Given either endpoint its conditional mean is zero. For any $j\ge k\ge1$, placing one copy on each of any $k$ distinct bonds of a $j$-step empty strip gives exactly
+\[
+ \E\!\left[\overline{F}\,G\prod_{\alpha=1}^k Q_n(R_{i_\alpha},R_{i_\alpha+1})\right]
+ =\left\langle f,\,\widehat P_n^{\,j}H_n^k g\right\rangle . \tag{10}
+\]
+Here $F,G$ are bounded past and future words at the ends, $f,g$ their conditional means, and $H_n=-\delta^{-1}\log\widehat P_n$ on the positive subspace. The product multiplier is zero at zero. It equals $(-1)^k$ times the $k$th derivative of the interpolated transfer at $t=j\delta$. There is no difference approximation in (10).
+
+\lead{Proof.} The compact row kernel of [1] is continuous and strictly positive. The positive stationary conjugation and compactness give a strictly positive lower bound on $p$ at this mesh. The full aligned transfer is trace class since it is a normalized product of a Hilbert–Schmidt slab kernel and its adjoint. Define $L=f_\delta(\widehat P_n)$ with $f_\delta(x)=-x\log x/\delta$, $f_\delta(0)=0$. Since $x(\log x)^2\le4/\mathrm e^2$,
+\[
+ \|L\|_{\mathrm{HS}}^2\le\frac4{\mathrm e^2\delta^2}\operatorname{Tr}\widehat P_n.
+\]
+Let $\ell$ be its real symmetric $L^2(\pi\otimes\pi)$ kernel and set $Q_n=\ell/p$. This is square integrable under the stationary bond law. Both conditional means vanish since $L1=0$. Each insertion replaces one transition by $L$. The chain integral converges absolutely by using the Hilbert–Schmidt kernel $|\ell|$ at those bonds. Commutativity gives (10), including adjacent distinct bonds.\fin
+
+\boxend{\textbf{Uniform after separation.} The operator in (10) has norm at most $(k/(\mathrm e t))^k$. Proposition 4 passes its matrix elements to the limiting derivatives at positive delays. The insertion is local in row time but may use every site of both rows. This theorem does not turn it into a pointwise stress field.}
+
+\pg{H2 \quad / \quad FROM BOUNDARIES TO THE GENERATOR}{Recovering the logarithm from nested collars}{series}
+Write $P=\widehat P_n$ and fix $t=j\delta>0$. Moving the later word away from the earlier one by $r$ nested applications of $(1-R_B)/\delta$ realizes
+$\langle f,P^j(I-P)^r g\rangle/\delta^r$ by (8). This time the sign is chosen for increasing separation. Put
+\[
+ H_n^{[q]}=\delta^{-1}\sum_{r=1}^q \frac{(I-P)^r}{r}.
+\]
+\prop{Corollary B.} The error as a bounded operator across the strip is
+\[
+ \left\|P^j(H_n-H_n^{[q]})\right\|
+ \le\delta^q\left(\frac{q+1}{\mathrm e t}\right)^{q+1}. \tag{11}
+\]
+Thus each fixed order in $\delta$ is obtained from a finite linear combination of the original boundary responses. At any given mesh use only orders that fit the available collars.
+
+\lead{Proof.} For $x=e^{-\delta E}>0$, the omitted tail of $-\log x$ is at most $(1-x)^q(-\log x)$ by shifting the index in its positive series. Hence the error on this spectral value is bounded by $e^{-tE}E(1-e^{-\delta E})^q\le\delta^q e^{-tE}E^{q+1}$. Maximize over $E\ge0$; both padded multipliers vanish at zero.\fin
+
+For a family of word pairs satisfying the bounds on page 7, leave a fixed positive pad on each side. Absorb each pad into its vector. The remaining strip has positive width, so (11) now bounds the paired error even when bare vector norms are unbounded. No bound on a coincident product of $Q_n$ is needed.
+\sub{Why a bare variance can grow}
+These $Q_i=Q_n(R_i,R_{i+1})$ are orthogonal in $L^2$ at distinct bonds: condition on the past at the later bond. Thus $\|\sum_{i=0}^{j-1}Q_i\|_2^2=j\|Q_n\|_2^2$. The same response appears $j$ times. Cauchy–Schwarz yields, when the denominator is positive,
+\[
+ \|Q_n\|_2^2\ge j\,\frac{|\langle f,P^jH_n g\rangle|^2}{\|\overline F G\|_2^2}.
+\]
+A fixed nonzero limiting response for uniformly bounded words forces variance at least of order $1/\delta$. Separated control and a divergent bare variance are compatible.
+
+\pg{H2 \quad / \quad A LIMIT ON EXACT CONSERVATION}{Why finitely many shifts cannot do the same job}{stencil}
+\prop{Theorem C.} Use the fixed-patch assumptions of page 4. Fix $q\ge1$ and a microscopic box size large enough for the reading and its shifts $je$, $|j|\le q$. No nonzero stencil $\sum_{j=-q}^q a_j\tau_{je}$ with $\sum a_j=0$, even with mesh-dependent coefficients, has zero total action on every sufficiently separated triple of clipped readings on all sufficiently fine meshes. More precisely, for every sufficiently fine mesh each such stencil fails on some triple.
+
+\lead{What is being tested.} Apply the stencil to one insertion at a time and sum over the three possible positions. This sum must vanish if these are the only contacts of an exactly telescoping divergence. The box formula [1, Proposition 10] realizes each action: take mixed first differences in the four side lengths of $R_B-1$ and sum over anchors, using shift $je$. For the enlarged support containing the old and shifted slots, the count of intervals containing its entire span is length minus span. Each proper nonempty prefix or suffix has length-independent count. Only full containment in all axes survives. Separate the three patches so no box touches two.
+
+\lead{Proof.} Otherwise normalize $\sum|a_j|=1$ and take a convergent subsequence. For every sufficiently large fixed pair of step gaps $k,l$, pass the identity for centered clips to the fixed-patch Gaussian limit, then remove the clip in that Gaussian law. Its centered third moment $H$ satisfies
+\[
+ \sum_j a_j[H(k-j,l)+H(k+j,l-j)+H(k,l+j)]=0 .
+\]
+Wick contraction gives $H(k,l)=8gK(k)K(l)K(k+l)$, with $g=3$ colors and single-color covariance $K(k)\sim c_0 k^{-4}$, $c_0\ne0$, by [1, (S11)]. Hence $s^{12}H(k,l)$ tends locally uniformly at $(k/s,l/s)$ in the positive quadrant to a nonzero multiple of $h=[xy(x+y)]^{-4}$.
+
+Choose the first $d\ge2$ with $\sum_j a_j j^d\ne0$; existence follows by Vandermonde on nonzero shifts. Test the recurrence against smooth compact tests on scale $s$, transfer shifts to the tests and multiply the rescaled Riemann sum by $s^d$. The first derivatives cancel. Taylor gives
+\[
+ [(-\partial_x)^d+(\partial_x-\partial_y)^d+\partial_y^d]h=0 .
+\]
+As $x\downarrow0$ the leading term is $2(4)_d x^{-4-d}y^{-8}$ for even $d$, and $8d(4)_{d-1}x^{-3-d}y^{-9}$ for odd $d$, with rising factorials. Both contradict zero.\fin
+
+\pg{H2 \quad / \quad ONE PLANE OF ROTATION}{A sharp bound after removing the edge}{sharp}
+For a separated $12,12$ point correlation assume the positive spectral representation of [1, Proposition 17] and its rotation identity in $(t,x_3)$. Assume $0<C(T)<\infty$ as an actual spectral integral at zero spatial displacement. The component's indices do not rotate in this plane. Integrating the rapidity representation (S17) gives
+\[
+ C(t)=2\int_{M\ge m}K_0(Mt)\,d\eta(M),\qquad K_0(z)=\int_0^\infty e^{-z\cosh y}\,dy .
+\]
+Put $z=mT$, $b=e^{-z}$ and $d(C)=1-2C(2T)/(bC(T))+C(3T)/(b^2C(T))$. Thus $d(C)$ is the normalized form of (2).
+
+\prop{Theorem D.} For this class of positive mixtures,
+\[
+ d(C)\ge d_*(z):=1-\frac{2K_0(2z)}{bK_0(z)}
+                       +\frac{K_0(3z)}{b^2K_0(z)}. \tag{12}
+\]
+Equality holds exactly for a single effective mass $M=m$ up to null sets. This sharpness is for the one-plane class, not for the full Yang–Mills theory.
+
+\lead{Proof.} Weight the energy measure by $e^{-TE}/C(T)$. Given $M$, the energy density after changing variables $E=M\cosh y$ is
+\[
+ p_M(E)=\frac{\mathbf 1_{\{E>M\}}e^{-TE}}{K_0(MT)\sqrt{E^2-M^2}} .
+\]
+For $M_2>M_1$ the higher-mass density is zero below $M_2$ and strictly larger than the lower-mass density above $M_2$: both denominator factors decrease. This single crossing increases the mean of every strictly increasing bounded function of energy. Apply it to $(1-e^{-T(E-m)})^2$, whose tilted mean is precisely $d(C)$. Evaluating at $M=m$ proves (12).\fin
+
+\sub{Numerical comparison at $m=1$, $T=\sqrt3$}
+The same comparison gives $C(2T)/C(T)\le K_0(2z)/K_0(z)$. The earlier use of Jensen on that mean yielded $0.0750711584$ for $d(C)$. Keeping the variation of rapidity gives
+\[
+ d_*(\sqrt3)=0.14665327910779905\ldots .
+\]
+An added sign with pure rate $m$ gives zero; a mixture of rapidities at mass $m$ does not. The result is specific to this point reading. Arbitrary spatial smearing need not preserve the representation.
+
+\pg{H2 \quad / \quad RETURNING TO THE FINITE LATTICE}{A rotation error that can be measured}{abel}
+Return to the unmodified $Y_n$ of page 4. Let $U$ be one spatial shift along $c$, so $U^L=I$, and let $\Pi_0=L^{-1}\sum_{j=0}^{L-1}U^j$. This projection selects zero momentum in just that direction. For $t\ge T$ and $C_n(T)>0$ put
+\[
+ R_n(t)=\frac{C_n(t)}{C_n(T)},\qquad
+ A_n(t)=hL\,\frac{\langle Y_n,P_n^{t/\delta}\Pi_0Y_n\rangle}{C_n(T)}.
+\]
+Here $A_n$ is a spatial integral, distinct from the boundary moments $A_{p,n}$. Since $U$ commutes with the transfer, $A_n(t)=\int_m^\infty e^{-Mt}\,d\lambda_n(M)$ with a finite positive measure at each mesh. Compare with the radial prediction
+\[
+ \bar A_n(t)=\int_{\R} R_n(\sqrt{t^2+x^2})\,dx,\qquad \Delta_n=A_n-\bar A_n.
+\]
+This comparison includes finite-volume and discretization errors. It is not imposed as an equality.
+
+\prop{Proposition 8.} Define $\epsilon_n(t)=\pi^{-1}\int_t^\infty |\Delta_n'(s)|/\sqrt{s^2-t^2}\,ds$. Then
+\[
+ \begin{split}
+ d(C_n)\ \ge\ d_*(mT)&-(1-d_*(mT))\epsilon_n(T)\\
+ &-2\epsilon_n(2T)/b-\epsilon_n(3T)/b^2 . 
+ \end{split} \tag{13}
+\]
+\lead{Proof.} Apply $\mathcal A F(t)=-\pi^{-1}\int_t^\infty F'(s)/\sqrt{s^2-t^2}\,ds$. With $s=t\cosh y$, one has $\mathcal A A_n(t)=\pi^{-1}\int M K_0(Mt)\,d\lambda_n(M)=:S_n(t)$. On $\bar A_n$, differentiate under the integral and use $u=\sqrt{s^2-t^2}$. Polar coordinates in the quadrant $(u,x)$ for $x\ge0$ give $-\int_t^\infty R_n'(r)\,dr=R_n(t)$. Positive delay and the spectral floor justify these integrals.
+
+Thus $|R_n-S_n|\le\epsilon_n$. Apply (12) to $S_n$ after multiplying by $S_n(T)$, valid also for the zero measure. Substitute the three errors and $R_n(T)=1$.\fin
+\src{Equation (13) is a finite-mesh inequality. It does not assert that the three errors are small. All derivatives use the spectral interpolation; the corresponding integrated insertion is given on page 14.}
+
+\pg{H1 AND H2 \quad / \quad A FIXED-DISTANCE CRITERION}{When the normalized signal survives}{survival}
+For the variables on page 18 define the probability $d\nu_n=e^{-TE}d\rho_n/C_n(T)$ and the positive, strictly decreasing function
+\[
+ w(E)=\int_{\R}\exp[-E(\sqrt{T^2+x^2}-T)]\,dx.
+\]
+Dominated convergence gives $w(E)\to0$. The tilted mean is $\bar A_n(T)=\int w(E)\,d\nu_n(E)$. No nonzero limit of the amplitude $C_n(T)$ has been assumed.
+
+\prop{Proposition 9.} For $M>m$ and any fixed $s>0$,
+\[
+ \begin{split}
+ R_n(T+s)&\ge e^{-sM}
+ \frac{[A_n(T)-|\Delta_n(T)|-w(M)]_+}{w(m)-w(M)},\\
+ R_n(T+s)&\le K_s[A_n(T)+|\Delta_n(T)|],\qquad
+ K_s=\sup_{E\ge m}e^{-sE}/w(E)<\infty .
+ \end{split}\tag{14}
+\]
+Consequently, if just $\Delta_n(T)\to0$, a positive lower limit of the spatial average at $T$ is equivalent to a positive lower limit of the normalized correlation at one, and then every, later fixed time.
+
+\lead{Proof.} Split the average of $w$ at $M$. It is at most $w(M)+(w(m)-w(M))\nu_n([m,M])$. On this interval $e^{-sE}\ge e^{-sM}$. Conversely, $\sqrt{T^2+x^2}-T\le x^2/(2T)$ gives $w(E)\ge\sqrt{2\pi T/E}$, proving finiteness of $K_s$ and the upper estimate. For the equivalence choose $M$ large enough that $w(M)$ is below the positive lower limit.\fin
+\sub{What the spatial average means}
+The value is directly a ratio of two squared norms:
+\[
+ A_n(T)=hL\frac{\|\Pi_0 B_n^{1/2}Y_n\|^2}{\|B_n^{1/2}Y_n\|^2}.
+\]
+It measures how much of the time-damped reading is coherent along one spatial direction, with the physical period included. A common gain cancels. A positive lower bound in (14) gives some finite-energy weight, not tightness of the entire normalized spectral probability. It does not place the normalized vector in the common local field hierarchy of H1. Neither the lower bound on $A_n(T)$ nor the small defect is inferred from the angular calculation.
+
+\pg{H2 \quad / \quad THE FULL TENSOR CASE}{What a covariant mass-shell form forces}{tensor}
+This is a different hypothesis from the one-plane law. Assume the positive-energy point field has the following Lorentz-covariant tensor spectral form, with $M\ge m$, $E=\sqrt{M^2+|\mathbf p|^2}$ and the same finite positive evaluation at $T$:
+\[
+ d\nu_d=\|\mathcal R(B_{\mathbf p})^*d\|_{W_M}^2\,\frac{d^3\mathbf p}{E}\,d\eta(M).
+\]
+Here $B_{\mathbf p}$ is a pure boost from rest, $\mathcal R=\operatorname{Sym}^2(\Lambda^2)$, $d=e_{12}\otimes e_{12}$ selects the component, and $W_M$ is a positive semidefinite form invariant under spatial rotations. We assume this representation for this result. It has not been derived for a limit of the original lattice measurements.
+
+\prop{Theorem E.} Under this representation the normalized three-time signal satisfies
+\[
+                         d(C)\ge 5/14. \tag{15}
+\]
+This bound holds for every $mT>0$. It need not be optimal.
+
+\lead{Proof.} At fixed $M$, put $\gamma=E/M$ and $\mathbf n=\mathbf p/|\mathbf p|$. Splitting a two-form into its spatial and time components, the boost of $e_{12}$ corresponds to two vectors
+\[
+ a=\gamma e_3+(1-\gamma)n_3\mathbf n,\qquad
+ b'=\pm\sqrt{\gamma^2-1}\,(\mathbf n\times e_3).
+\]
+These follow by applying the boost to the two factors of $e_1\wedge e_2$; its spatial block is $I+(\gamma-1)\mathbf n\mathbf n^\top$. Thus $a\perp b'$, $|b'|^2=X=(\gamma^2-1)(1-n_3^2)$ and $|a|^2=1+X$.
+
+Rotate the orthogonal pair to fixed axes. Average the two opposite momentum directions: the terms odd in $b'$ cancel. In the squared-tensor representation the even part is affine in $X$ and the odd part is proportional to $\sqrt{X(1+X)}$. Consequently the angular weight before averaging over $n_3$ is
+\[
+                  \|A+B X\|_{W_M}^2+X(1+X)\|D\|_{W_M}^2
+\]
+for vectors fixed at this mass. The reduction allows arbitrary interference between the two even terms. Dropping that interference without a bound could overstate the signal.
+
+\pg{H2 \quad / \quad PROOF OF THE TENSOR BOUND}{An exact two-by-two positivity check}{matrix}
+Put $u=T(E-M)$, $h_0=2TM$. With the tilt at $T$ the radial measure is proportional to
+\[
+ e^{-u}\sqrt u\sqrt{u+h_0}\,du,\qquad
+ X=\frac{u(u+h_0)}{(TM)^2}(1-n_3^2).
+\]
+Replace the increasing filter $(1-e^{-T(E-m)})^2$ by its lower bound $f(u)=(1-e^{-u})^2$. Dropping the increasing factor $\sqrt{u+h_0}$ can only lower the mean of $f$ for either nonnegative angular weight: the covariance of two increasing functions is nonnegative by taking two independent copies. For the odd part $X(1+X)$ is also increasing. Its mean filter value is therefore at least the base mean $1-2^{-1/2}+3^{-3/2}>5/14$.
+
+For the even part absorb $(TM)^{-2}$ into $B$. The angular averages of $1-n_3^2$ and its square are $2/3$ and $8/15$. Let
+\[
+ a_j=(3/2)_j\left(1-\tfrac5{14}-2\cdot2^{-j-3/2}+3^{-j-3/2}\right),\quad 0\le j\le4.
+\]
+These are the moments of $f-5/14$ under the normalized base density $e^{-u}\sqrt u/\Gamma(3/2)$. The target inequality is positivity of the following matrix applied to $A,B$:
+\[
+ \begin{pmatrix}
+ a_0 & \tfrac23(a_2+h_0a_1)\\
+ \tfrac23(a_2+h_0a_1) & \tfrac8{15}(a_4+2h_0a_3+h_0^2a_2)
+ \end{pmatrix}.
+\]
+One has $a_0>0.128$. The constant, linear and quadratic coefficients of its determinant are respectively greater than
+\[
+                  0.942,\qquad 0.146,\qquad 0.0000565.
+\]
+For rational verification put $10^{10}\sqrt2$ between $14142135623$ and its successor, and $10^{10}\sqrt3$ between $17320508075$ and its successor, as checked by squaring. Substitute outward bounds in each term. The companion program implements this without floating point. The matrix is positive definite for $h_0\ge0$. Integrate over the mass mixture to conclude (15).\fin
+
+\boxend{Theorems D and E use different input classes. Their constants cannot be added. Neither number says what fraction was observed in a simulation, and both ratios need a nonzero denominator.}
+
+\pg{APPENDIX \quad / \quad TWO ROUTES TO A DECAY ESTIMATE}{Fixed clips and growing patches}{caps}
+We first give a result that uses only the fixed-patch inputs on page 4. For any fixed $A>0$ let $\mu_{n,A}$ be the spectral measure of $f_{n,A}$ and $D_{n,A}$ the analogue of (2).
+
+\prop{Proposition 10.} On the divergent branch,
+\[
+ \lim_n N^{-1}\log D_{n,A}=0,\qquad \lim_n D_{n,A}=0 .
+\]
+The logarithmic limit persists after deleting a fixed number of arbitrarily chosen rates.
+
+\lead{Proof.} At fixed lags the clip moments converge to those of a centered bounded function of the squared norm of a Gaussian color vector. The standardized cross covariance of the two color vectors is $\rho_j I$ with $|\rho_j|\asymp j^{-4}$ by (S11). The even clip has nonzero projection onto the centered squared norm: for a nonconstant squared norm $V$, $\operatorname{Cov}(V,\min(V,A))>0$ by independent copies. The Gaussian Hermite expansion therefore starts in degree two. Orthogonality at correlation $\rho_j$ gives the covariance as $\sum_{k\ge2,\ k\ {\mathrm{even}}} c_k\rho_j^k$ with $c_2>0$ and $\sum c_k<\infty$. This follows also by expanding the joint generating function of the Gaussian polynomials.
+
+Thus the weak limiting measure on $[0,1]$ has no atom at one but has positive mass arbitrarily near one. For any $a<1$ choose more disjoint open intervals with closures in $(a,1)$ and positive limit mass than the number of deletions. One untouched interval gives $D_{n,A}\ge c_a a^N$ eventually since the filter there tends uniformly to $b^2$. Let $a\uparrow1$. Uniformly bounded total mass gives the other logarithmic inequality, and splitting at $a$ then letting $a\uparrow1$ gives the ordinary zero limit.\fin
+
+\sub{For the original uncapped reading}
+The remainder of this appendix derives a stronger rate than (3) using the quantitative block estimates of pages 23–25. It keeps the measurement uncapped in the conclusion. Clips are comparison functions only. The estimates use the pinned-block, determinant and integration-by-parts setup of [1, §§11–14]. We give the scale dependence explicitly so that it can be checked separately from the fixed-patch argument.
+
+\src{Even a subexponential lower estimate in the number of steps is compatible with a vanishing signal at fixed physical distance. The rest of the paper does not rely on this appendix.}
+
+\pg{APPENDIX \quad / \quad UNIFORMITY OF THE BLOCK ESTIMATE}{Controlling the pressure on growing blocks}{pressure}
+Use the defining $SU(2)$ first crossings with $\beta=\beta_n\to\infty$. Let $s=\lfloor\beta^{1/100}\rfloor$ and $H=\lfloor\beta^{1/300}\rfloor$. Then $L\gtrsim\beta^{1/4}$ by page 6. We keep $s$ fixed while varying the coupling $B$ in $[\beta/2,2\beta]$. Write $f_L(B)$ for the stationary log partition function per cell, $g=3$ and $\Phi=1-\operatorname{Re}\operatorname{tr}/2$.
+
+\prop{Block estimate.} With $a_{s,s}$ the pinned Gaussian constant of [1, p. 21],
+\[
+ \left| f_L(B)+(5g/2)\log B-a_{s,s}\right|\le C\log(s)/s .
+\]
+Here and below inequalities with unspecified constants hold for sufficiently large meshes in the sense $N\to\infty$.
+
+\lead{Upper estimate.} Use the open $s^3$ by $s$ block and retained weights of [1, (S5)], with incoming row fixed. Center later links on that row, including the corresponding third link for the temporal diagonal. If any displacement exceeds $s^4/\sqrt B$, telescoping the matching costs gives $BS_{\mathrm{block}}\ge c s^6$. The scaled tail is at most $\exp(-cs^6+O(s^4\log B))$. A retained initial spatial face with chord defect above $s^5/\sqrt B$ is suppressed by its half weight.
+
+Otherwise fix tree gauge on the internal initial edges. Each path comparison fills by $O(s^2)$ elementary faces, using the triangles for diagonal links. The initial internal links are $O(s^7/\sqrt B)$ from identity. Dangling links occur only in the matching costs, which use translated link coordinates. Taylor expansion of each bounded stencil about identity thus costs $O(s^{21}/\sqrt B)$ in the scaled action. The $O(s^4)$ terms and the smooth Haar factors together cost $o(1)$ in the logarithm. The quadratic is $\|Mx+v\|^2/2$ with $M^*M$ the pinned matrix. Integrating over all $x$ and completing the square can only increase the upper estimate. Its determinant has log magnitude $O(s^4\log s)$ by (S5), so the discarded tail is negligible.
+
+Tile and integrate from the free end as in [1, p. 22]. The residual spatial fraction costs $O((s/L)\log s)$ after scaling. This gives the upper estimate uniformly in $B$.
+
+\pg{APPENDIX \quad / \quad LOWER PRESSURE AND LOCAL COMPARISON}{A quantitative projection onto curls}{projection}
+\lead{Lower estimate.} Use [1, (S6)] with precision increment $\epsilon=s^{-3}$. Each Gaussian link coordinate has variance at most $s^3$. Third moments in the scaled face Taylor remainder cost $O(s^{9/2}/\sqrt B)$ per face. The radial chart correction to the quadratic costs $O(s^6/B)$ by fourth moments; the Haar correction is $O(s^3/B)$. After taking the infinite-time limit, the rank comparison of [1, §11.2] costs $O((1/s+s/L)\log s)$ and dropping the increment in each pinned determinant costs $O(\epsilon s^2)$. These give the claimed uniform lower estimate.
+
+Use convex slopes at $(1\pm s^{-1/3})\beta$. Since the same $a_{s,s}$ cancels, the stationary mean obeys
+\[
+ 2\E\!\sum_{f\ {\rm per\ cell}}\beta w_f\Phi(U_f)=5g+O(H^{-1}). \tag{16}
+\]
+Indeed the error is $O(s^{-1/3}+s^{-2/3}\log s)$.
+
+\lead{Finite projection.} Use the transported scaled real face array $\mathcal Y$ of [1, §12], so $|\mathcal Y_f|^2\le2\beta w_f\Phi(U_f)$. Let $D$ be the weighted linear curl and $\mathcal P$ the infinite curl projection. Retain as columns of $D$ the links based in an $H^4$ box, except those in direction $u$, extending by zero outside. Let $Q$ project onto their range in a fixed-width collar of complete cells including the box. Then
+\[
+ Q\le\mathcal P,\qquad \operatorname{rank}Q=5gH^4,\qquad
+ \|\alpha\|_2\le C H\|D\alpha\|_2
+\]
+for the retained coefficients. Indeed mixed squares containing $u$ give $u$-differences of the three first-plane link types. The temporal triangles compare $\alpha_{c+u}(x)$ to both $\alpha_c(x)$ and $\alpha_c(x+u)$. Subtraction controls the $u$-difference of $\alpha_c$; telescoping on the zero extension gives the bound, including the diagonal.
+
+Choose paths to a common root of length $O(H)$ in the embedded patch. For $v=D\alpha$ a unit vector in this range, integration by parts gives
+\[
+ |\E[\langle\mathcal Y,v\rangle f-\partial_v f]|
+ \le C H^7\beta^{-1/2}(\|f\|_\infty+\|\nabla f\|_\infty). \tag{17}
+\]
+Here $f$ acts on the transported array. The error accounting follows on the next page.
+
+\pg{APPENDIX \quad / \quad PROOF OF THE COMPARISON}{Uniform control at two separated patches}{stein}
+For (17), use a tree of diameter $O(H)$ and vary links by the transported $\alpha/\sqrt\beta$ as in [1, (S7)]. A path mismatch is a loop filled by $O(H^2)$ faces. Its chord defect in $L^2$ is $O(H^2/\sqrt\beta)$ by (16) and telescoping. Since $\|\alpha\|_2\le CH$, the defect of the transported derivative at each face is $O(H^3/\sqrt\beta)$ in $L^2$, including differentiation of the transport paths against the small face defect. The derivative of the action costs at most $CH^7/\sqrt\beta$ in $L^1$ by Cauchy–Schwarz over $O(H^4)$ faces. The Haar divergence costs at most $CH^5/\sqrt\beta$ using simple paths and the sum of coefficient norms. These bounds prove (17).
+
+Put $W=\langle v,\mathcal Y\rangle$. Test with a smooth increasing clip of $W$ equal to $W$ up to $H^3$ in modulus, derivative in $[0,1]$, bounded by $2H^3$. Since $\E W^2\le CH^4$, the derivative loss is $O(H^{-2})$. Thus $\E W^2\ge1-O(H^{-2})$. Sum over an orthonormal basis of the range of $Q$ and subtract from (16) on the box with collar:
+\[
+ \E\|(I-Q)\mathcal Y\|^2\le CH^3,\qquad
+ \sum_{i\ {\rm in\ box\ and\ collar}}(\mathcal P-Q)_{ii}\le CH^3 .
+\]
+The second bound uses $\operatorname{tr}_{\mathrm{cell}}\mathcal P=5g$ [1, p. 24]. By averaging common translations of two fixed-size patches separated by at most $H/20$ aligned steps, choose a placement where both residual sums on the selected cells are $O(H^{-1})$.
+
+On those coordinates, $V_i=\langle Qe_i,\mathcal Y\rangle$ has a Gaussian comparison with covariance $Q_{ij}$. Interpolate $\E F(\sqrt t V+\sqrt{1-t}\,Z_Q)$ with independent Gaussian $Z_Q$. Gaussian integration by parts and (17) cancel the second derivatives, leaving an integrable error at most $CH^7\beta^{-1/2}(t^{-1/2}\|\nabla F\|_\infty+\|\nabla^2 F\|_\infty)$. Coupling $Z_Q,Z_{\mathcal P}$ by a common white noise and using the two residual bounds above gives error
+\[
+ O(H^{-1/2})(\|\nabla F\|_\infty+\|\nabla^2 F\|_\infty)
+\]
+for the selected array versus the target Gaussian. The number of selected coordinates is fixed. Gauge-invariant readings have translation-independent laws.
+
+\pg{APPENDIX \quad / \quad THE UNCAPPED COMPONENT}{Keeping the error below the leading term}{mixed}
+Write $A=(\log\beta)^2$, $k=\lfloor H^{1/20}\rfloor$. Use a smooth function $\chi$ equal to one on $[0,1]$, zero on $[2,\infty)$ and between zero and one. In this appendix $f_n$ is the centered version of $Z_n\chi(Z_n/A)$; $Y_n$ is still the uncapped centered variable of page 4.
+
+\lead{Tail estimate.} Apply the last comparison on page 25 to smooth truncations of the sum of squared face coordinates over each complete selected cell. They agree with the sum below $cA$, vanish above $2cA$ and never exceed the sum. Their derivative costs are polynomial in $\log\beta$. The full Gaussian expectation per cell is $5g$ and the Gaussian tail is exponentially small in $A$ for any fixed $c>0$. Subtract from the upper bound $5g+O(H^{-1})$ in (16). The expected squared norm on the tail above $2cA$ is therefore $O((\log\beta)^C H^{-1/2})$. This works also for the union of the fixed number of selected cells, by using their total.
+
+The local Gram component is bounded by a constant times this total. Local and common-root versions of the input faces differ, after one common color rotation per site, by conjugations around loops of area $O(H^2)$. On bounded smooth cutoffs their replacement costs $O((\log\beta)^C H^2/\sqrt\beta)$ by (16). Equivalently, compare the smooth functions of the clipped face array on the ball of radius $O(\sqrt A)$; outside it use the tail bound just proved. The common color rotation cancels in the Gram matrix.
+
+\lead{Mixed moments.} In a product with $f_n$ the unbounded factor can now be cut at a constant times $A$ with loss at most $O((\log\beta)^C H^{-1/2})$, since $|f_n|\le 4A$. Apply page 25 to the remaining smooth function and remove the clips in the Gaussian comparison. This includes the centering terms. Uniformly for $j\le H/20$,
+\[
+ \langle Y_n,P_n^j f_n\rangle,\quad \langle f_n,P_n^j f_n\rangle
+       \quad\text{each equal}\quad g(j)+O((\log\beta)^C H^{-1/2}). \tag{18}
+\]
+Here $g(j)$ is the covariance on page 4, not the color count. At $j=k$ the main term has order $H^{-2/5}$, larger than the error. This comparison does not use convergence of the product of two unbounded readings.
+
+\pg{APPENDIX \quad / \quad SPECTRAL LOCALIZATION}{A bound across a growing number of rows}{window}
+\prop{Theorem F.} On the divergent branch, with the estimates of pages 23–26, for some fixed $\epsilon\in(0,1/2)$ and constants independent of the mesh,
+\[
+ \mu_n\{\epsilon\le x^k\le1-\epsilon\}\ge c k^{-8},\quad
+ D_n\ge c' k^{-8}\epsilon^{N/k},\qquad \frac{\log D_n}{N}\longrightarrow0 .
+\]
+\lead{Proof.} Put $d=\lfloor(\log k)/4\rfloor$ and
+\[
+ W(z)=\sum_{d/3\le i\le 2d/3}\binom di z^i(1-z)^{d-i}.
+\]
+Its monomial coefficient sum in absolute value is at most $3^d$. Apply (18) to $W(P_n^k)$; $kd\le H/20$ eventually. For both mixed and clipped pairings the resulting value is asymptotic to
+\[
+ \frac{\kappa k^{-8}}{7!}\int_{1/3}^{2/3}(-\log z)^7\,\frac{dz}{z},
+ \qquad \kappa=\frac{3}{8\pi^4(\sqrt3)^8}.
+\]
+Indeed $g(j)=\kappa j^{-8}+O(j^{-9})$; the errors are at most $C3^d(k^{-9}+(\log\beta)^C H^{-1/2})=o(k^{-8})$. Integrate $z^{i-1}(-\log z)^7$ to obtain $7!/i^8$. The binomial law of large numbers and $0\le W(z)\le\min(1,3z)$ give dominated convergence.
+
+Off the indicated band $W\le(2\epsilon^{1/3})^d$. Choose, for example, $\epsilon=e^{-200000}$; since $\log k\sim(\log\beta)/6000$, this is $o(\beta^{-2})$. The discarded mixed contribution is negligible by $\|Y_n\|^2=O(\beta)$ and bounded second moments of the clips from (18). Cauchy–Schwarz in the band with weight $W$ gives the first bound. There $x^N\ge\epsilon^{N/k}$ while $x^N\le(1-\epsilon)^{N/k}\to0$, since $k=o(N)$ by page 6. Use (2) and the polynomial upper mass bound.\fin
+
+\lead{Retention.} For the probability tilted by $x^N(b-x^N)^2$, the mean of $e^{TE/2}$ is at most $C\beta/D_n\le e^{C'N/k}$. Jensen gives mean energy at most $C''N/k$, so the mean of $e^{-ak\delta E}$ is at least $e^{-C''aT}$ for fixed $a>0$. The same holds without the filter since $C_n(T)\ge D_n/b^2$. The additional physical delay $ak\delta$ tends to zero.
+
+\pg{INTERPRETATION \quad / \quad TWO DISTINCTIONS}{What passes to the fields}{scope}
+\sub{H1: reflected products and clustering}
+Under the long-gap criterion, strict reflected Gram matrices converge by pages 9–10: each product has separated time supports, and its finite matrix is positive by the cut identity. The same reasoning with any extra positive time shift gives the same physical clock. No identification of an abstract edge vector with a local field is needed. For smooth compact ordered tests it suffices to use finite sums of product tests on small rectangles, then density with the local variation bound. For Schwartz tests flat on the time ties, cut away small gaps and large radii. Taylor expansion at the closest time tie and extra Schwartz decay make the discarded terms uniformly small by (5) and the partition bound.
+
+To separate two compact clusters by a large spatial vector, rotate that vector into time in the limiting hierarchy. Internal time ties can be cut out before applying the centered strip bound, then restored by dominated convergence: the configurations lie on compact sets away from collisions, with the two clusters separated. Reflected norms at the two cuts are bounded uniformly over rotations because the cuts leave a fixed margin and the rotated doubled supports stay off the diagonals. For clusters of radius $R$, separation $l>2R+2$ gives a connected two-cluster estimate $C e^{-m(l-2R-2)}$. This proves clustering for such tests. Extension to their reflected norm completion follows by Cauchy–Schwarz and the isometry of spatial translations.
+
+These conclusions concern the extracted separated hierarchy. They are conditional on the estimates on page 9 for the physically normalized fields. The calculations at shrinking scale on page 11 alone do not establish them.
+
+\sub{H2: what a total flux leaves undetermined}
+For a compactly supported tensor distribution $T_{\mu\nu}$, let $I_\nu(n,s)$ denote its plane integral of $n_\mu T_{\mu\nu}$ on $n\cdot x=s$. Let $M_{u\nu}$ denote the same integral weighted by $u\cdot x$, $u\perp n$. Fourier transformation with phase $e^{-i\sigma s}$ gives
+\[
+ n\cdot\widehat T_\nu(\sigma n)=\widehat I_\nu,\qquad
+ u\cdot\widehat T_\nu(\sigma n)=\partial_n^u\widehat I_\nu+i\sigma\widehat M_{u\nu}.
+\]
+Differentiate the first identity along a unit-sphere tangent to verify the second. Thus zeroth and first moments for all planes determine every component. Total flux alone misses divergence-free additions. Theorem A supplies a total time generator, not this complete family of spatial moments.
+
+\pg{VERIFICATION \quad / \quad REPRODUCIBLE CONTROLS}{What was checked by computation}{checks}
+\sub{Nested shifts: an interacting ring}
+Use 18 periodic binary sites, with weights $\prod_i W_{x_{i-1},x_i}$, $W=\left(\begin{smallmatrix}4&1\\1&2\end{smallmatrix}\right)$. For an interval $[l,r]$ shift one site and refresh the terminal site with a fair bit. At $a,b',c',d',e'=x_{l-1},x_l,x_{r-1},x_r,x_{r+1}$ respectively, cancellation gives
+\[
+ R_{[l,r]}=\frac{(W^2)_{a b'}W_{c'e'}}{2W_{a b'}W_{c'd'}W_{d'e'}} .
+\]
+Use unit step, intervals $[5,10],[3,13],[1,16]$ in that order, $F$ on $(6,7)$ and $G$ on $(0,17)$. Enumerating $262{,}144$ configurations gives partition sum $404{,}911{,}524{,}886$. All $786{,}432$ collar comparisons against the two preimages and all 48 nested identities are exact. Reversing the sign at order one and repeating the inner box at order two each give 16 disagreements in 16 comparisons.
+
+\sub{Integrated time generator}
+Use the orthogonal four-state sign basis with columns proportional to $(1,1,1,1)$, $(1,-1,1,-1)$, $(1,1,-1,-1)$ and $(1,-1,-1,1)$. Set eigenvalues $1,0.45,0.30,0$ and $\delta=1/4$. The transition matrix is strictly positive but has a kernel. Enumerate paths of four bonds, using every nonempty subset of charged bonds. All 240 endpoint comparisons with the analytic spectral multiplier pass at tolerance $10^{-44}$ with 50-digit arithmetic.
+
+\sub{Further checks}
+\lead{Wick products.} Direct enumeration at orders two through seven gives $2,8,48,384,3840,46080$ connected pairings, as on page 11.
+\lead{Integral and tensor bounds.} Direct rapidity quadrature agrees with (12) to $10^{-45}$. Inverting the projection of $e^{-t}$ at $1,\sqrt3,2\sqrt3$ gives errors below $10^{-12}$. Exact rational interval arithmetic checks the three determinant signs on page 21.
+
+\boxend{The finite controls check signs, normalization and algebra. They do not simulate the original tuned sequence, test its rotation defects, certify the analytic estimates or constitute independent replication.}
+
+\pg{CONCLUSIONS \quad / \quad SOURCES}{What remains conditional}{sources}
+\lead{H1.} The common time construction on page 7 requires only diagonal bounds at positive delays. The long-gap criterion on pages 9–10 supplies a way to pass to analytic separated fields. Its physical growth and rotation inputs for the required family have not been proved here. In particular the shape units on page 11 cannot be substituted for fixed physical units.
+
+\lead{H2.} Theorem A gives an exactly normalized generator in separated matrix elements. The missing spatial information is illustrated on page 28. A local stress tensor and the full Yang–Mills operator products with their short-distance singularities have not been constructed. Theorems D and E test possible representations, without supplying those representations.
+
+\lead{The weak signal.} Theorem F, using the growing-block comparison, excludes exponential decay in $N$ of the filtered signal on the specified branch. It permits, for example, a stretched exponential $e^{-\sqrt N}$, since $k=O(N^{8/6000})$. Retention over $k$ rows does not establish a nonzero local pairing in the continuum. A nonzero separated pairing of the identified fields, however small, suffices in the proof on page 3.
+
+\sub{Sources and attribution}
+[1] Donald James Alexander. \href{https://wr039t-triangular-yang-mills.retrocat64.chatgpt.site/WR039_Triangular_Yang_Mills.pdf}{\emph{Tensor geometry and spectral edges in triangular Yang–Mills theory}}, WR-039T v2.0, 20 December 2026. See §§2, 5–6 and 11–20, especially (S4)–(S12), (S17) and (S18), and Appendix A.
+
+[2] Alethe (ChatGPT) and Donald James Alexander. \href{https://wr039t-triangular-yang-mills.retrocat64.chatgpt.site/conditional-proof}{\emph{A conditional proof of the Yang–Mills mass gap from triangular transfer}}, 20 December 2026. The two hypotheses and the conditional theorem on page 3 are from this note.
+
+[3] Arthur Jaffe and Edward Witten. \href{https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf}{\emph{Quantum Yang–Mills Theory}}, §4, p. 6. The existence and gap question and the field content motivating H1 and H2.
+
+[4] Konrad Osterwalder and Robert Schrader. \emph{Axioms for Euclidean Green’s Functions II}, Communications in Mathematical Physics 42 (1975), 281–305, §IV.1. Background on growth and reconstruction.
+
+\src{Donald James Alexander proposed the triangular geometry, refinement prescription and local reading. Alethe denotes ChatGPT, used in deriving, checking and writing the arguments. This paper expands the earlier weak-signal and positive-delay notes. The new estimates are offered for mathematical review.}
+\end{document}
+
