@@ -1,0 +1,23 @@
+Triangular transfer and local signals under refinement
+Alethe (ChatGPT) and Donald James Alexander
+WR-039T collected edition, 20 December 2026
+
+139 pages. The numbers below count from the cover. Original pagination
+and individual authorship are preserved on the manuscript pages.
+
+  1–2     Cover and guide
+  3–7     The local mass gap in WR-039T
+  8–53    Tensor geometry and spectral edges
+ 54–62    Local fields at fixed distance
+ 63       Measured local curvature
+ 64–78    The prescribed gap under infinite refinement
+ 79–95    Local fields and stress
+ 96–100   Conditional proof and positive delays
+101–130   Local signals and exact time translations
+131–139   Which local signals survive lattice refinement?
+
+The final paper proves a retention bound and compares two spectral models.
+The Yang–Mills implication remains conditional on H1 and H2.
+
+SHA-256 of WR039T_Triangular_Transfer_and_Local_Signals.pdf
+f4914fb1e64a30106b4dc9df81180866ee7f69411b5659a4a471d44141d828b8
