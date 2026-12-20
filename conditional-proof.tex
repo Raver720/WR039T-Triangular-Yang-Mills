@@ -10,14 +10,14 @@
 \definecolor{paper}{HTML}{EDF5F3}\definecolor{umber}{HTML}{90411D}
 \hypersetup{pdftitle={A conditional proof of the Yang–Mills mass gap from triangular transfer},pdfauthor={Alethe (ChatGPT) and Donald James Alexander},colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal}
 \pagestyle{fancy}\fancyhf{}
-\fancyhead[L]{\sffamily\small\color{teal}\bfseries WR-039T\quad\textcolor{muted}{/}\quad Conditional mass gap}
-\fancyhead[R]{\sffamily\small\color{muted}Triangular action\quad / \quad 20 December 2026}
+\fancyhead[L]{\sffamily\small\color{teal}\bfseries WR-039T\quad\textcolor{muted}{/}\quad Reconstruction and mass gap}
+\fancyhead[R]{\sffamily\small\color{muted}Triangular action\quad / \quad 20 Dec 2026}
 \fancyfoot[L]{\sffamily\small\color{muted}Alethe (ChatGPT) \quad\textcolor{line}{/}\quad Donald James Alexander}
 \fancyfoot[R]{\sffamily\bfseries\color{teal}\thepage\enspace/\enspace 5}
 \renewcommand{\headrule}{\hbox to\headwidth{\color{line}\leaders\hrule height .6pt\hfill}}
-\setlength{\parindent}{0pt}\setlength{\parskip}{4.5pt}\setlength{\emergencystretch}{1.6em}
-\raggedbottom\linespread{1.032}
-\newcommand{\pg}[3]{\clearpage\pdfbookmark[1]{#2}{#3}{\sffamily\bfseries\small\color{teal}#1\par}\vspace{3pt}{\sffamily\bfseries\color{ink}\fontsize{19}{22}\selectfont #2\par}\vspace{4pt}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4.7pt}\setlength{\emergencystretch}{1.6em}
+\raggedbottom\linespread{1.061}
+\newcommand{\pg}[3]{\clearpage\pdfbookmark[1]{#2}{#3}{\sffamily\bfseries\small\color{teal}#1\par}\vspace{3pt}{\sffamily\bfseries\color{ink}\fontsize{19}{22}\selectfont\raggedright #2\par}\vspace{4pt}}
 \newcommand{\sub}[1]{\par\smallskip{\sffamily\bfseries\large\color{teal}#1\par}\nopagebreak}
 \newcommand{\lead}[1]{\par\textbf{\sffamily \sffamily\color{teal}#1}\enspace}
 
@@ -33,134 +33,172 @@
 \newcommand{\boxend}[1]{\par\medskip\noindent\colorbox{paper}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\vspace{3pt}\hspace{4pt}\begin{minipage}{.97\linewidth}#1\end{minipage}\vspace{4pt}}}\par}
 
 
-\pdfbookmark[1]{Result and hypotheses}{initial}
-{\sffamily\small\bfseries\color{teal} MATHEMATICAL PHYSICS \quad / \quad RESEARCH PREPRINT\par}
+\pdfbookmark[1]{The two reconstruction results}{initial}
+{\sffamily\small\bfseries\color{teal} MATHEMATICAL PHYSICS \quad / \quad RESEARCH PREPRINT \quad / \quad REVISED PROOF\par}
 \vspace{3pt}
 {\sffamily\bfseries\fontsize{22}{25}\selectfont\raggedright A conditional proof of the Yang--Mills mass gap from triangular transfer\par}
 \vspace{5pt}
 {\sffamily\color{teal}Alethe (ChatGPT) and Donald James Alexander\par}
-\vspace{7pt}
-A triangular lattice can be tuned so that its slowest centered mode has a prescribed decay rate $m>0$. A local field need not detect that particular mode. The question is whether the fields that survive refinement can decay more slowly, or whether the only state they generate is the vacuum.
+\vspace{6pt}
+Two constructions start from the same triangular lattice. One takes limits of bounded functions of local measurements. The other reconstructs time evolution from correlations at positive delays. We prove that they give the same time evolution on the states they share.
 
-\textbf{Theorem.} Fix a compact connected simple gauge group $G$, a faithful finite-dimensional unitary representation, and $m>0$. Use the aligned triangular transfers at the first crossings defined on page 2. Assume H1 and H2 below along one common subsequence for this group. Then the reconstructed local theory on $\mathbb R^4$ has a nonzero centered state space and its Hamiltonian satisfies
+\sub{Theorem 1. Reconstruction for bounded phases}
+Fix a compact connected simple gauge group, a faithful finite-dimensional unitary representation and a rate $m>0$. Use the triangular first crossings of [1]. For any countable family of real, square-integrable row readings with the normalization on page 2, one subsequence yields a joint law on tempered distributions. A phase is $U_f=\exp(iX(f))$, where $X(f)$ is the limiting reading smeared against a test $f$.
 
+The future phases generate a reflection-positive Hilbert space. Spatial translations act unitarily. The time shifts $S_t$ are strongly continuous, positive and self-adjoint, and
 \[
-\boxed{0<m\leq\Delta_{\mathrm{loc}}:=\inf\operatorname{spec}
-   (H_{\mathrm{loc}}|_{\Omega^\perp})<\infty .}
+      \|S_t|_{\Omega^\perp}\|\le e^{-mt} \quad(t\ge0).
 \]
-Here $\Omega$ is the unit vacuum. The conclusion is for each group for which the hypotheses hold. Equality of the local gap with the tuned rate is not required.
+Here $\Omega$ is the unit constant. This establishes the time evolution required by H1 for this class of observations. It allows $\Omega^\perp=\{0\}$. Page 5 identifies this space with the corresponding positive-delay construction after centering.
 
-\sub{The two hypotheses}
-\textbf{H1. Compatible reconstruction.} Renormalized gauge-invariant local curvature polynomials and composites involving covariant derivatives have joint Euclidean limits, including mixed products and tensor transformations. Assume sufficient reconstruction conditions for the required relativistic local fields: regularity and growth bounds, Euclidean covariance, symmetry, reflection positivity and clustering. The reflected words generate a dense domain with the same physical time translations as the lattice, in the precise sense on page 3. The reconstructed Hamiltonian is nonnegative. Neither a positive spectral gap nor a rate of clustering is assumed.
+\sub{Theorem 2. Conditional local mass gap}
+Use the same action and clock. For a given group take the two hypotheses of [1, Theorem 18] on one common subsequence.
 
-\textbf{H2. Yang–Mills identification.} The same limiting hierarchy realizes the quantum Yang–Mills observables. This includes the correctly normalized stress tensor generating translations, the required short-distance operator products and asymptotically free singularities. Some connected correlation of order at least two is nonzero away from coincident points.
+\lead{H1. Compatible reconstruction.} The renormalized local curvature polynomials and covariant-derivative composites converge jointly, including mixed products and tensor transformations. The limits have the regularity, growth, Euclidean covariance, symmetry, reflection positivity and clustering needed for relativistic reconstruction. Their reflected words generate a dense domain with the lattice time translations and a nonnegative Hamiltonian.
 
-\boxend{\textbf{Scope.} This is a proof of the implication from H1 and H2. It uses the finite transfer result of [1]. It does not construct the joint continuum fields or establish their identification. Those are the outstanding existence questions for this approach to [2].}
+\lead{H2. Identification.} This hierarchy realizes Yang--Mills fields, with a normalized stress tensor generating translations, the required short-distance operator products and asymptotically free singularities, and some nonzero connected correlation at separated points.
 
-\pg{WR-039T \quad / \quad Finite transfer}{The original triangular action}{sec1}
-In each of two orthogonal planes choose unit lattice axes meeting at $120^\circ$. Write the pairs as $(b_1,b_2)$ and $(b_3,b_4)$. The sum in each pair is also a unit vector. Store links along the four axes and the two sums. Reversing a link takes its group inverse. With normalized Haar measure, plaquette holonomy $U_f$, and representation $\rho$ of dimension $d$, use weight $e^{-\beta S}$ with
+\boxend{\textbf{Conclusion.} The centered local space is nonzero and
+$0<m\le\Delta_{\rm loc}<\infty$.
+The gap is derived, not assumed. Theorem 1 constructs the phase space directly; Theorem 2 concerns the full field hierarchy. No third hypothesis is used.}
 
+\lead{What the distinction buys.} For bounded phases, the law, reflection positivity and time translations are conclusions. For the curvature fields one must also control mixed unbounded products at fixed physical distances and rotations that mix space with time. A normalization chosen for compactness need not be the normalization of a physical field.
+
+\pg{THEOREM 1 \quad / \quad TRIANGULAR FIRST CROSSINGS}{From the triangular action to a joint law}{law}
+In two orthogonal planes take unit pairs $(b_1,b_2)$, $(b_3,b_4)$ meeting at $120^\circ$ within each pair. Use the four axes and the two pair sums as link directions. With Haar link measure and holonomy $U_f$ the weight is $e^{-\beta S}$, where
 \[
-S=\sum_f w_f\left(1-\frac{\operatorname{Re}\operatorname{tr}\rho(U_f)}{d}\right),
-\qquad w_{\mathrm{triangle}}=4,\qquad w_{\text{mixed square}}=\tfrac23.
+ S=\sum_f w_f\left(1-\frac{\operatorname{Re}\operatorname{tr}\rho(U_f)}{\dim\rho}\right),
+ \qquad w_{\rm triangle}=4,\qquad w_{\rm mixed\ square}=\tfrac23 .
 \]
-On a spatial row of period $L$ in three directions, let $K_\beta(A,B)$ be the slab kernel between rows $A,B$. Integrate over the crossing links and count end-row faces with half weight. All statements about centering below remove the stationary constant, equivalently the leading positive vector before stationary conjugation.
-
-\textbf{Why two steps.} Slab reversal and the row translation $U$ by $b_3$ give $K_\beta^*=K_\beta U=U K_\beta$ [1, §5.1]. The aligned positive transfer is unitarily equivalent to $K_\beta K_\beta^*/\|K_\beta\|^2$. Its centered norm is
-
+Count end-row faces with half weight. Let $K_\beta$ be the one-slab kernel at spatial period $L$. After alignment the two-step transfer is unitarily equivalent to $K_\beta K_\beta^*/\|K_\beta\|^2$. Its centered norm is $r_L=(\sigma_2(K_\beta)/\sigma_1(K_\beta))^2$ [1, §5]. Set
 \[
-r_L(\beta)=\left(\frac{\sigma_2(K_\beta)}{\sigma_1(K_\beta)}\right)^2 .
+ N=2^n,\quad h_n=N^{-1},\quad L_n=4N^2,\quad T=\sqrt3,\quad
+ \delta_n=T/N,\quad
+ \beta_n=\min\{\beta\ge0:r_{L_n}(\beta)\ge e^{-m\delta_n}\}.
 \]
-The displacement $h(b_3+2b_4)$ is orthogonal to the row and has length $\sqrt3\,h$. This fixes the physical clock used in both hypotheses.
-
-\sub{A uniform bound at one physical time}
-Put $N=2^n$, $h_n=1/N$, $L_n=4N^2$, $T=\sqrt3$ and $\delta_n=T/N$. The spatial period in physical units grows as $4N$. Choose
-
+The aligned displacement is $h_n(b_3+2b_4)$, of length $\delta_n$. At each fixed $L$, continuity, $r_L(0)=0$ and $r_L(\beta)\to1$ [1, Theorem 5] give equality at the crossing. For the centered stationary transfer $P_n$,
 \[
-\beta_n=\min\{\beta\geq0:r_{L_n}(\beta)\geq e^{-m\delta_n}\}.
+ 0\le P_n\le e^{-m\delta_n}I,\qquad 0\le B_n:=P_n^N\le e^{-mT}I. \tag{1}
 \]
-At zero coupling the kernel is constant, so $r_L(0)=0$. At each fixed $L$, continuity follows from operator norm continuity of the kernel, and $r_L(\beta)\to1$ by the common positive leading asymptotic of the first two singular values [1, Theorem 5 and Appendix A]. Thus the threshold is attained with equality. No monotonicity or uniform asymptotic in $L$ is used.
 
-For the centered transfer $P_n$ at this crossing, positivity and the spectral theorem give
-
+\sub{A normalization that gives compactness}
+Let $Y_n(k,z)$ be the stationary translates of a real centered gauge-invariant row reading with finite second moment. Use the periodic spatial extension, spatial frame $A=[b_1,b_2,b_3]$ and cell volume $d_n=\delta_n h_n^3|\det A|$. For a real Schwartz test on $\R^4$, put
 \[
-0\leq P_n^N\leq e^{-mN\delta_n}I=e^{-mT}I. \qquad (1)
+ X_n(f)=g_n d_n\!\sum_{k\in\mathbb Z,\,z\in\mathbb Z^3}
+ f(k\delta_n,h_nAz)\,Y_n(k,z).
 \]
-\pg{WR-039T \quad / \quad Spectral lower bound}{Passing the lower bound to local states}{sec2}
-A future word is a finite product of smeared fields supported strictly on the positive side of a reflection plane. We allow finite linear combinations and subtract their vacuum expectation. Let $v=[F]$ be the state of such a word in the centered reconstructed space $\mathcal H^\circ=\Omega^\perp$. Write $S_t=e^{-tH_{\mathrm{loc}}}$ on this space.
+For the covariance spectral measure $\sigma_n$ on the principal dual cell fix $a>0$. Write
+$A_n=\int(1+\omega^2+|p|^2)^{-a}\,d\sigma_n$.
+Choose $g_n=A_n^{-1/2}$ when $A_n>0$, zero otherwise. Then $g_n^2 A_n\le1$. Any gains with uniformly bounded $g_n^2 A_n$ work.
 
-Choose the corresponding centered lattice words $F_n$ on the common subsequence. Let $R_0$ be the row on the reflection plane and put $u_n=\mathbb E_n[F_n\mid R_0]$. Conditional independence of the two sides given the row, reflection and the stationary transfer give the identity [1, (S18)]
-
+Let $\widehat f_n$ denote the cell sum with $g_n Y_n$ replaced by $e^{i(k\delta_n\omega+h_n p\cdot Az)}$. On the dual cell $|\delta_n\omega|, |h_n(A^\top p)_i|\le\pi$, each grid difference gains a factor $O(h_n)$ on the test. Summation by parts $M>a$ times along the largest dual coordinate, using $|1-e^{iu}|\ge2|u|/\pi$ on $[-\pi,\pi]$, gives $|\widehat f_n|\le Cq_M(f)(1+|\omega|+|p|)^{-M}$; use the absolute sum near zero [2]. Here $q_M$ is a Schwartz seminorm. Hence
 \[
-\mathbb E_n[(\Theta F_n)\,\tau_{j\delta_n} F_n]
-   =\langle u_n,P_n^j u_n\rangle,\qquad j\geq0 .
+ \E|X_n(f)|^2=g_n^2\int|\widehat f_n|^2\,d\sigma_n\le C' q_M(f)^2 .
 \]
-Here $\Theta$ includes complex conjugation, geometric reflection, slab reversal and tensor reflection, each once. The operation $\tau$ translates the later word. Strict separation from the cuts avoids a shared-link ambiguity. At $j=0$ the two reflected supports are still separated.
+For $\chi_n(f)=\E e^{iX_n(f)}$, the bound $|\chi_n(f)-\chi_n(g)|\le\sqrt{C'}q_M(f-g)$ gives equicontinuity. Extract on a countable dense test set and extend by continuity. The normalized positive-definite limit $\chi$ defines a probability law on tempered distributions [4]. For countably many readings apply the argument to finite lists using the triangle inequality in $L^2$, then diagonalize. The finite laws are consistent by uniqueness of characteristic functions.
 
-\textbf{The compatibility used from H1.} H1 includes convergence of reflected pairings under fixed physical translations. Here we use only the limits at zero and one fixed extra delay, on a dense linear domain:
 
+\pg{THEOREM 1 \quad / \quad REFLECTION AND TRANSLATION}{The states reconstructed from local readings}{states}
+Use real smooth tests of compact support strictly after the reflection plane. A label $f$ may include a finite list of tests for several readings. For $U_f=e^{iX(f)}$, multiplication adds labels. Consequently every finite product of phases converges in expectation on the same subsequence. Approximating fixed translations by grid translations gives stationarity by the test bound on page 2. Reversibility gives time reflection invariance for row readings.
+
+\sub{The reflected inner product}
+Put $\theta f(t,x)=f(-t,x)$ and let $\tau_s$ move support later by $s$. On linear combinations of phases define
 \[
-\|u_n\|^2\longrightarrow\|v\|^2,\qquad
-\langle u_n,P_n^N u_n\rangle\longrightarrow\langle v,S_Tv\rangle .
+ (U_f,U_g)_+=\chi(g-\theta f),\qquad \Omega=[U_0].
 \]
-These are convergence statements about the same fields with the same normalization. The decay estimate comes from (1). Passing it through these two limits yields
-
+Let $F_n,G_n$ be corresponding centered phase sums on the grid. Write $u_{F,n}=\E_n[F_n\mid R_0]$ for the conditional mean at the cut row. Conditional independence of past and future given that row, together with reversibility, yields [1, (22); 2]
 \[
-0\leq\langle v,S_Tv\rangle\leq e^{-mT}\|v\|^2. \qquad (2)
+ \E_n[(\Theta F_n)\,\tau_{j\delta_n}G_n]
+       =\langle u_{F,n},P_n^j u_{G,n}\rangle,\qquad j=0,1,\ldots ,
 \]
-Both forms are continuous in $v$, so (2) holds throughout $\mathcal H^\circ$. If a nonzero vector lay in the spectral subspace of $H_{\mathrm{loc}}$ for $[0,m-\epsilon]$ for some $0<\epsilon<m$, its quotient in (2) would be at least $e^{-(m-\epsilon)T}>e^{-mT}$. Exhausting $[0,m)$ rules out all spectrum there on the centered space.
+where $\Theta$ conjugates and reflects. At $j=0$ the limit is positive semidefinite. Constants give a separate unit direction. Quotient by the null vectors and complete to obtain $\mathcal H_{\rm ph}$.
 
-\textbf{What remains in the proof.} We have obtained $H_{\mathrm{loc}}\geq mI$ on the centered space. This calculation alone would also hold on the zero space. The next step uses the connected correlation in H2 to exclude precisely that case.
-
-\pg{WR-039T \quad / \quad Local nontriviality}{A separated correlation gives a finite upper bound}{sec3}
-Choose the least order $k\geq2$ for which a connected distribution is nonzero away from the coincidence diagonals. Take a point in that part of its support. Choose a time direction not perpendicular to any of the finitely many pairwise differences. By Euclidean covariance, rotating the tensor indices as well, the points have distinct time coordinates in the new frame.
-
-Take disjoint neighborhoods preserving this order. Some product of test functions supported in them gives a nonzero connected value $c$: otherwise density of finite sums of product tests would force the distribution to vanish there. Separate the earliest insertion from the others by two planes with an empty strip of width $s>0$ between them.
-
-\textbf{Centering the two sides.} Call the reflected and centered state of the earliest insertion $a$, and the centered later product $w$, measured from the respective cuts. Every partition in the moment–cumulant formula other than the one full block or the all-singleton partition has a block of size $2$ through $k-1$. Its connected factor vanishes by minimality and separation. Centering across the split cancels the all-singleton term. Reconstruction therefore gives
-
+\lead{The clock is inherited.} For $j\delta_n\to t\ge0$, rounding the translated tests has vanishing $L^2$ error since $|e^{ix}-e^{iy}|\le |x-y|$. By (1), on centered sums,
 \[
-0<|c|=|\langle a,S_s w\rangle|
-        \leq\|a\|\,\|w\|\,\|S_s\|.
+ |(F,\tau_t G)_+|\le e^{-mt}\,\|[F]\|_+\|[G]\|_+ . \tag{2}
 \]
-In particular $a,w$ are both nonzero. In fact $\|a\|^2>0$ is itself a separated connected two-point pairing, so the least order is two. The spectral theorem on this nonzero space gives $\|S_s\|=e^{-s\Delta_{\mathrm{loc}}}$. Combining this estimate with (2) proves
-
+Thus $S_t[G]=[\tau_tG]$ descends to the quotient and is bounded. Symmetry follows from the transfer identity, positivity from $S_t=S_{t/2}^2$. Continuity of $\chi$ on translates gives strong continuity on the phase span, hence on the completion. Spatial translations preserve the form and give commuting strongly continuous unitaries. The self-adjoint generator satisfies
 \[
-\boxed{0<m\leq\Delta_{\mathrm{loc}}\leq
-     \frac1s\log\!\left(\frac{\|a\|\,\|w\|}{|c|}\right)<\infty . \qquad (3)}
+ S_t=e^{-tH_{\rm ph}},\qquad H_{\rm ph}\Omega=0,\qquad
+ H_{\rm ph}|_{\Omega^\perp}\ge mI .
 \]
-This completes the conditional proof. The upper endpoint is expressed in terms of the same limiting hierarchy. It is not a numerical estimate of a physical particle mass. \fin
+This proves Theorem 1. The invariant direction is unique. \fin
 
-\sub{Why an arbitrarily weak signal suffices}
-If $v$ is any nonzero centered local state, its positive spectral measure has finite nonzero mass. Thus $C_v(t)=\langle v,S_t v\rangle$ is positive for finite $t\geq0$. For $s>0$,
-
+\sub{When does a phase detect an excitation?}
+On this extraction the squared norm of $[U_f]-\chi(f)\Omega$ equals
 \[
-m\leq\Delta_{\mathrm{loc}}\leq-\frac1s\log\frac{C_v(t+s)}{C_v(t)}<\infty .
+ \lim_n\operatorname{Var}\big(\E_n[e^{iX_n(f)}\mid R_0]\big).
 \]
-Multiplying $v$ by any nonzero scalar cancels from this ratio. Positivity at each finite mesh alone does not give a nonzero state in the limit.
+A positive value for one label is necessary and sufficient for a nonzero centered phase space: these centered vectors span a dense subspace. Theorem 2 uses H2 directly and does not require this phase criterion.
 
-\pg{WR-039T \quad / \quad Consequences and sources}{What can be checked at strictly positive delays}{sec4}
-\textbf{H1: avoiding the zero-delay norm limit for the bound.} Keep reconstruction and the dense centered domain. For the lower bound alone it suffices to pass the reflected pairings at $T$ and $2T$, even if convergence of $\|u_n\|^2$ is unavailable. Indeed, applying (1) to $P_n^{N/2}u_n$ by spectral calculus gives
+\lead{Which subsequence?} A positive limsup for a fixed label selects an extraction on which that phase survives. If the subsequence is already prescribed, the value must be taken on that subsequence. In particular a phase found on one extraction cannot certify a different field limit.
 
+
+\pg{THEOREM 2 \quad / \quad PROOF}{The local mass gap under H1 and H2}{gap}
+The local Hilbert space in this proof is the space generated by the fields in H1. It need not be the entire transfer space or coincide with the phase space of Theorem 1. Write $S_t=e^{-tH_{\rm loc}}$ on the centered local space, and define $\Delta_{\rm loc}=\inf\operatorname{spec}(H_{\rm loc}|_{\Omega^\perp})$.
+
+\sub{Lower bound from two positive delays}
+Take a finite linear combination of centered strict-future field words with local state $v$ and lattice conditional mean $u_n$. The reflected transfer identity on page 3 applies with the adjoint, link reversal and tensor reflection signs included once [1, (S18)]. From (1),
 \[
-\langle u_n,P_n^{2N}u_n\rangle
-\leq e^{-mT}\langle u_n,P_n^N u_n\rangle .
+ \langle u_n,B_n^2u_n\rangle\le e^{-mT}\langle u_n,B_nu_n\rangle.
 \]
-If the two sides converge with the same word and clock, we obtain
-
+H1 gives the limits of these pairings at $2T$ and $T$, with the same physical translations and the same field normalizations. Therefore
 \[
-\|S_T v\|^2\leq e^{-mT}\|S_{T/2}v\|^2 .
+ \langle x,S_Tx\rangle=\langle v,S_{2T}v\rangle
+ \le e^{-mT}\langle v,S_Tv\rangle=e^{-mT}\|x\|^2,
+ \qquad x=S_{T/2}v .
 \]
-Set $x=S_{T/2}v$. The left side is $\langle x,S_Tx\rangle$. The image of the dense domain under $S_{T/2}$ is dense: this bounded self-adjoint operator has zero kernel by spectral calculus. Thus (2) follows again. This removes one convergence demand from the spectral argument. It does not by itself reconstruct the underlying fields.
+The word domain is dense. The image of this domain is dense because $S_{T/2}$ is bounded, self-adjoint and injective. The inequality extends by continuity to the centered space. The spectral theorem rules out energies in $[0,m)$ there. We have not used convergence of the undelayed lattice norms.
 
-\textbf{H2: identifying a witness.} For example, suppose an identified reflection-even continuum stress component has a well-defined separated connected function $C(r)\sim b r^{-8}$, $b>0$, at short physical times. Then $C(2r)/C(r)\to 1/256$. For sufficiently small fixed $r>0$ this ratio exceeds $1/512$. When these are legitimate reflected values the upper bound on page 4 gives $\Delta_{\mathrm{loc}}<(\log 512)/r$. The continuum limit comes first. A measurement made only at distances shrinking with the mesh does not supply this witness or the full field identification.
+\sub{A finite upper bound from one connected correlation}
+By H2 choose the least $k\ge2$ for which a connected distribution is nonzero away from coincidences. Choose a point of its support there. Rotate the time axis to avoid the finitely many perpendicular hyperplanes of the point differences, rotating tensor labels as well. Small neighborhoods then have disjoint, ordered time supports. Some product of tests on them has nonzero connected value $c$, by density of finite sums of product tests.
 
-\small
+Separate the first insertion from the rest by an empty strip of width $s>0$. Call the reflected, centered first state $a$ and the centered later product $w$. In the moment expansion, every partition other than the full block and the singleton partition contains a block of size $2$ through $k-1$. Its connected factor vanishes by minimality. Centering cancels the singleton term. Thus
+\[
+ 0<|c|=|\langle a,S_s w\rangle|\le\|a\|\,\|w\|\,\|S_s\|.
+\]
+The centered space is nonzero, so $\|S_s\|=e^{-s\Delta_{\rm loc}}$. Combining the bounds gives
+\[
+ \boxed{0<m\le\Delta_{\rm loc}\le
+    \frac1s\log\frac{\|a\|\,\|w\|}{|c|}<\infty .}\tag{3}
+\]
+This completes the conditional proof. A weak nonzero limiting correlation suffices. The local gap need not equal the tuned rate $m$. \fin
+
+\lead{Example.} If an identified reflection-even stress component has a legitimate connected pairing $C(r)\sim b r^{-8}$, $b>0$, then $C(2r)/C(r)\to1/256$. The spectral ratio bound $C(2r)/C(r)\le e^{-r\Delta_{\rm loc}}$ yields $\Delta_{\rm loc}<(\log512)/r$ for sufficiently small fixed $r>0$ after taking the continuum limit.
+
+
+\pg{IDENTIFICATION OF THE TWO TIME CONSTRUCTIONS}{Why the same observations give the same clock}{same}
+\lead{Proposition.} For a countable dense family of centered phases the space obtained from positive delays alone is unitarily equivalent to $\mathcal H_{\rm ph}\ominus\mathbb C\Omega$. The identification intertwines all time shifts. Such a family exists by separability of the test spaces and continuity of the phase map.
+
+Take a countable dense family $F_i$ of centered phase sums and their cut vectors $u_{i,n}$. For $t>0$ let
+\[
+ C_{ik}(t)=\lim_n\langle u_{i,n}, B_n^{t/T}u_{k,n}\rangle
+           =([F_i],S_t[F_k])_+ .
+\]
+Indeed, $\|u_{i,n}\|\le\|F_{i,n}\|_2$ is uniformly bounded for each fixed sum. On $0\le y\le e^{-mT}$ the functions $y^{j/N}$ converge uniformly to $y^{t/T}$ when $j\delta_n\to t>0$. The second equality follows from page 3. This is the positive-delay kernel of [3, Proposition 4] on these observations.
+
+Give symbols $(i,s)$, $s>0$, the Gram form $C_{ik}(s+t)$ against $(k,t)$. The rule
+\[
+                (i,s)\longmapsto S_s[F_i]
+\]
+preserves the form by self-adjointness and composition. It descends to an isometry on the completed quotient and commutes with shifts. Its range contains the limits $[F_i]$ as $s\downarrow0$. The range is closed and the family dense, proving surjectivity. \fin
+
+\sub{How far the reconstruction extends}
+Let $\mathcal F_+$ be generated by the strictly future smeared readings of the limiting law. Phases span a dense subspace of $L^2(\mathcal F_+)$. Indeed, if $Z$ is orthogonal to every phase, then on any finite list of readings the pushforward of $\overline Z\,d\mathbb P$ has zero Fourier transform. Uniqueness for finite measures makes it zero. Cylinder events generate $\mathcal F_+$, so $Z=0$. By reflection invariance and Cauchy--Schwarz, $\|[F]\|_+\le\|F\|_2$. Thus every such square-integrable observable defines a reflected vector, possibly null.
+
+For example, $\E|X(f)|^2<\infty$ follows by truncation from page 2. Hence $(U_{uf}-1)/(iu)\to X(f)$ in $L^2$ as $u\to0$. This differentiates the limiting law. It does not interchange lattice limits with all derivatives or establish the rotation and growth estimates for the full H1 hierarchy.
+
+For a fixed polynomial $p$ in finitely many smeared future readings, uniform integrability of $|p(X_n)|^2$ suffices to pass its reflected pairings. Truncate $p$ continuously in magnitude at height $R$. Joint convergence handles the bounded factors; Cauchy--Schwarz controls the discarded tails uniformly as $R\to\infty$. This gives a sufficient extension for that polynomial, not a requirement on the phase construction.
+
 \sub{Sources and contributions}
-[1] Donald James Alexander. \href{https://wr039t-triangular-yang-mills.retrocat64.chatgpt.site/WR039_Triangular_Yang_Mills.pdf}{\emph{Tensor geometry and spectral edges in triangular Yang–Mills theory}}, WR-039T v2.0, 20 December 2026. §§2, 5–6, 20, 22, Appendix A. See also \href{https://wr039t-triangular-yang-mills.retrocat64.chatgpt.site/proof-and-evidence.html}{\emph{The local mass gap in WR-039T}}, pp. 1–2.
+{\fontsize{9.4}{11.3}\selectfont\color{muted}\setlength{\parskip}{2pt}
+[1] D. J. Alexander, \textit{Tensor geometry and spectral edges in triangular Yang--Mills theory}, v2.0, §§5, 20--22, App. A (collected pp. 8--53). Theorem 18 states H1 and H2 on collected p. 44.
 
-[2] Arthur Jaffe and Edward Witten. \href{https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf}{\emph{Quantum Yang–Mills Theory}}, §4, p. 6. Reconstruction framework: K. Osterwalder and R. Schrader, \href{https://doi.org/10.1007/BF01608978}{\emph{Axioms for Euclidean Green’s Functions II}}, Commun. Math. Phys. 42 (1975), 281–305.
+[2] Alethe (ChatGPT) and D. J. Alexander, \textit{Space and time from the tuned correlations}, 16 Dec 2026, pp. 2--4. See also the collected edition, pp. 40--41 and 76, Eq. (25).
 
-Donald James Alexander proposed the triangular geometry, scale choice and local-reading program. Alethe is the project name for ChatGPT, used for mathematical development, exposition and checking. This note presents the argument of Theorem 18 in [1] with the positive-delay variant above. It is a research preprint.
+[3] Same authors, \textit{Local signals and exact time translations in triangular Yang--Mills theory}, pp. 7--11, 28--30 (collected pp. 107--111, 128--130).
 
+[4] H. Biermé, O. Durieu and Y. Wang, \href{https://arxiv.org/abs/1706.09326}{\textit{Generalized random fields and Lévy's continuity theorem on the space of tempered distributions}}, Thm. 2.1. For the field target see A. Jaffe and E. Witten, \href{https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf}{\textit{Quantum Yang--Mills Theory}}, §4.
+
+Alexander proposed the triangular geometry, scale choice and local readings. Alethe is the project name for ChatGPT, used in mathematical development, drafting and checks.\par}
 \end{document}

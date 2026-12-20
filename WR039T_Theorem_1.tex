@@ -1,0 +1,168 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage{titlesec,needspace,adjustbox}
+\usepackage[letterpaper,top=.96in,bottom=.94in,left=0.98in,right=0.98in,headheight=23pt,headsep=10pt,footskip=29pt]{geometry}
+\usepackage{amsmath,booktabs,fontspec,xcolor,graphicx,fancyhdr,unicode-math,hyperref}
+\setmainfont{P052}[Path=/usr/share/fonts/opentype/urw-base35/,Extension=.otf,UprightFont=*-Roman,BoldFont=*-Bold,ItalicFont=*-Italic,BoldItalicFont=*-BoldItalic]
+\IfFontExistsTF{IBM Plex Sans}{\setsansfont{IBM Plex Sans}}{\setsansfont{Latin Modern Sans}}
+\setmathfont{Latin Modern Math}
+\definecolor{ink}{HTML}{172D40}\definecolor{teal}{HTML}{006C6A}
+\definecolor{muted}{HTML}{445E70}\definecolor{line}{HTML}{ABBFBE}
+\definecolor{paper}{HTML}{EDF5F3}\definecolor{umber}{HTML}{90411D}
+\hypersetup{pdftitle={Reconstruction for bounded phases on a triangular lattice},pdfauthor={Alethe (ChatGPT) and Donald James Alexander},colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{teal}\bfseries WR-039T\quad\textcolor{muted}{/}\quad Bounded phases}
+\fancyhead[R]{\sffamily\small\color{muted}Triangular action\quad / \quad 20 Dec 2026}
+\fancyfoot[L]{\sffamily\small\color{muted}Alethe (ChatGPT) \quad\textcolor{line}{/}\quad Donald James Alexander}
+\fancyfoot[R]{\sffamily\bfseries\color{teal}\thepage\enspace/\enspace 4}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{line}\leaders\hrule height .6pt\hfill}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4.7pt}\setlength{\emergencystretch}{1.6em}
+\raggedbottom\linespread{1.061}
+\newcommand{\pg}[3]{\clearpage\pdfbookmark[1]{#2}{#3}{\sffamily\bfseries\small\color{teal}#1\par}\vspace{3pt}{\sffamily\bfseries\color{ink}\fontsize{19}{22}\selectfont\raggedright #2\par}\vspace{4pt}}
+\newcommand{\sub}[1]{\par\smallskip{\sffamily\bfseries\large\color{teal}#1\par}\nopagebreak}
+\newcommand{\lead}[1]{\par\textbf{\sffamily \sffamily\color{teal}#1}\enspace}
+
+\begin{document}\color{ink}
+\setlength{\abovedisplayskip}{7pt}\setlength{\belowdisplayskip}{7pt}
+\newcommand{\headp}[2]{\clearpage{\color{teal}\sffamily\small\bfseries#1\par}\vspace{2pt}{\sffamily\bfseries\color{ink}\fontsize{18}{21}\selectfont\raggedright #2\par}\smallskip}
+\newcommand{\C}{\mathbb C}\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\dd}{\,d}
+\newcommand{\fin}{\hfill\(\mdlgwhtsquare\)}
+\newcommand{\prop}[1]{\par\smallskip{\sffamily\bfseries\color{teal}#1}\enspace}
+\newcommand{\src}[1]{{\small\color{muted}#1\par}}
+\newcommand{\boxend}[1]{\par\medskip\noindent\colorbox{paper}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\vspace{3pt}\hspace{4pt}\begin{minipage}{.97\linewidth}#1\end{minipage}\vspace{4pt}}}\par}
+
+
+\pdfbookmark[1]{Theorem 1. Reconstruction for bounded phases}{initial}
+{\sffamily\small\bfseries\color{teal} MATHEMATICAL PHYSICS \quad / \quad RESEARCH PREPRINT \quad / \quad THEOREM 1\par}
+\vspace{3pt}
+{\sffamily\bfseries\fontsize{22}{25}\selectfont\raggedright Reconstruction for bounded phases on a triangular lattice\par}
+\vspace{5pt}
+{\sffamily\color{teal}Alethe (ChatGPT) and Donald James Alexander\par}
+\vspace{6pt}
+Two constructions start from the same triangular lattice. One takes limits of bounded functions of local measurements. The other reconstructs time evolution from correlations at positive delays. We prove that they give the same time evolution on the states they share.
+
+\sub{Theorem 1. Reconstruction for bounded phases}
+Fix a compact connected simple gauge group, a faithful finite-dimensional unitary representation and a rate $m>0$. Use the triangular first crossings of [1]. For any countable family of real, square-integrable row readings with the normalization on page 2, one subsequence yields a joint law on tempered distributions. A phase is $U_f=\exp(iX(f))$, where $X(f)$ is the limiting reading smeared against a test $f$.
+
+The future phases generate a reflection-positive Hilbert space. Spatial translations act unitarily. The time shifts $S_t$ are strongly continuous, positive and self-adjoint, and
+\[
+      \|S_t|_{\Omega^\perp}\|\le e^{-mt} \quad(t\ge0).
+\]
+Here $\Omega$ is the unit constant. This proves the time-translation part of the reconstruction in [1, Theorem 18] for this class of observations. It allows $\Omega^\perp=\{0\}$. Page 4 identifies this space with the corresponding positive-delay construction after centering.
+
+\sub{What the bound means}
+At each refinement the number of steps doubles and the duration of each step halves. The product is the same physical time $T$. In the centered space the one-step factor is bounded by $e^{-m\delta_n}$, so the factor over $N$ steps is bounded by
+\[
+             (e^{-m\delta_n})^N=e^{-mT},\qquad N\delta_n=T .
+\]
+The issue is whether this estimate still controls a local observation when its state is defined by taking a limit. A bounded phase lets us pass every finite product to that limit without first interchanging differentiation and convergence.
+
+\boxend{\textbf{Scope.} For the bounded phases, reflection positivity and the time evolution follow from the construction. The space can consist of the vacuum alone. This result does not identify an interacting four-dimensional Yang--Mills field.}
+
+\lead{Relation to the collected edition.} This note presents Theorem 1 and its proof from pp. 96--98 and 100 of \emph{Triangular transfer and local signals under refinement}, reconstruction revision. The separate conditional mass-gap argument is on p. 99 of that volume.
+\pg{THEOREM 1 \quad / \quad TRIANGULAR FIRST CROSSINGS}{From the triangular action to a joint law}{law}
+In two orthogonal planes take unit pairs $(b_1,b_2)$, $(b_3,b_4)$ meeting at $120^\circ$ within each pair. Use the four axes and the two pair sums as link directions. With Haar link measure and holonomy $U_f$ the weight is $e^{-\beta S}$, where
+\[
+ S=\sum_f w_f\left(1-\frac{\operatorname{Re}\operatorname{tr}\rho(U_f)}{\dim\rho}\right),
+ \qquad w_{\rm triangle}=4,\qquad w_{\rm mixed\ square}=\tfrac23 .
+\]
+Count end-row faces with half weight. Let $K_\beta$ be the one-slab kernel at spatial period $L$. After alignment the two-step transfer is unitarily equivalent to $K_\beta K_\beta^*/\|K_\beta\|^2$. Its centered norm is $r_L=(\sigma_2(K_\beta)/\sigma_1(K_\beta))^2$ [1, §5]. Set
+\[
+ N=2^n,\quad h_n=N^{-1},\quad L_n=4N^2,\quad T=\sqrt3,\quad
+ \delta_n=T/N,\quad
+ \beta_n=\min\{\beta\ge0:r_{L_n}(\beta)\ge e^{-m\delta_n}\}.
+\]
+The aligned displacement is $h_n(b_3+2b_4)$, of length $\delta_n$. At each fixed $L$, continuity, $r_L(0)=0$ and $r_L(\beta)\to1$ [1, Theorem 5] give equality at the crossing. For the centered stationary transfer $P_n$,
+\[
+ 0\le P_n\le e^{-m\delta_n}I,\qquad 0\le B_n:=P_n^N\le e^{-mT}I. \tag{1}
+\]
+
+\sub{A normalization that gives compactness}
+Let $Y_n(k,z)$ be the stationary translates of a real centered gauge-invariant row reading with finite second moment. Use the periodic spatial extension, spatial frame $A=[b_1,b_2,b_3]$ and cell volume $d_n=\delta_n h_n^3|\det A|$. For a real Schwartz test on $\R^4$, put
+\[
+ X_n(f)=g_n d_n\!\sum_{k\in\mathbb Z,\,z\in\mathbb Z^3}
+ f(k\delta_n,h_nAz)\,Y_n(k,z).
+\]
+For the covariance spectral measure $\sigma_n$ on the principal dual cell fix $a>0$. Write
+$A_n=\int(1+\omega^2+|p|^2)^{-a}\,d\sigma_n$.
+Choose $g_n=A_n^{-1/2}$ when $A_n>0$, zero otherwise. Then $g_n^2 A_n\le1$. Any gains with uniformly bounded $g_n^2 A_n$ work.
+
+Let $\widehat f_n$ denote the cell sum with $g_n Y_n$ replaced by $e^{i(k\delta_n\omega+h_n p\cdot Az)}$. On the dual cell $|\delta_n\omega|, |h_n(A^\top p)_i|\le\pi$, each grid difference gains a factor $O(h_n)$ on the test. Summation by parts $M>a$ times along the largest dual coordinate, using $|1-e^{iu}|\ge2|u|/\pi$ on $[-\pi,\pi]$, gives $|\widehat f_n|\le Cq_M(f)(1+|\omega|+|p|)^{-M}$; use the absolute sum near zero [2]. Here $q_M$ is a Schwartz seminorm. Hence
+\[
+ \E|X_n(f)|^2=g_n^2\int|\widehat f_n|^2\,d\sigma_n\le C' q_M(f)^2 .
+\]
+For $\chi_n(f)=\E e^{iX_n(f)}$, the bound $|\chi_n(f)-\chi_n(g)|\le\sqrt{C'}q_M(f-g)$ gives equicontinuity. Extract on a countable dense test set and extend by continuity. The normalized positive-definite limit $\chi$ defines a probability law on tempered distributions [4]. For countably many readings apply the argument to finite lists using the triangle inequality in $L^2$, then diagonalize. The finite laws are consistent by uniqueness of characteristic functions.
+
+
+\pg{THEOREM 1 \quad / \quad REFLECTION AND TRANSLATION}{The states reconstructed from local readings}{states}
+Use real smooth tests of compact support strictly after the reflection plane. A label $f$ may include a finite list of tests for several readings. For $U_f=e^{iX(f)}$, multiplication adds labels. Consequently every finite product of phases converges in expectation on the same subsequence. Approximating fixed translations by grid translations gives stationarity by the test bound on page 2. Reversibility gives time reflection invariance for row readings.
+
+\sub{The reflected inner product}
+Put $\theta f(t,x)=f(-t,x)$ and let $\tau_s$ move support later by $s$. On linear combinations of phases define
+\[
+ (U_f,U_g)_+=\chi(g-\theta f),\qquad \Omega=[U_0].
+\]
+Let $F_n,G_n$ be corresponding centered phase sums on the grid. Write $u_{F,n}=\E_n[F_n\mid R_0]$ for the conditional mean at the cut row. Conditional independence of past and future given that row, together with reversibility, yields [1, (22); 2]
+\[
+ \E_n[(\Theta F_n)\,\tau_{j\delta_n}G_n]
+       =\langle u_{F,n},P_n^j u_{G,n}\rangle,\qquad j=0,1,\ldots ,
+\]
+where $\Theta$ conjugates and reflects. At $j=0$ the limit is positive semidefinite. Constants give a separate unit direction. Quotient by the null vectors and complete to obtain $\mathcal H_{\rm ph}$.
+
+\lead{The clock is inherited.} For $j\delta_n\to t\ge0$, rounding the translated tests has vanishing $L^2$ error since $|e^{ix}-e^{iy}|\le |x-y|$. By (1), on centered sums,
+\[
+ |(F,\tau_t G)_+|\le e^{-mt}\,\|[F]\|_+\|[G]\|_+ . \tag{2}
+\]
+Thus $S_t[G]=[\tau_tG]$ descends to the quotient and is bounded. Symmetry follows from the transfer identity, positivity from $S_t=S_{t/2}^2$. Continuity of $\chi$ on translates gives strong continuity on the phase span, hence on the completion. Spatial translations preserve the form and give commuting strongly continuous unitaries. The self-adjoint generator satisfies
+\[
+ S_t=e^{-tH_{\rm ph}},\qquad H_{\rm ph}\Omega=0,\qquad
+ H_{\rm ph}|_{\Omega^\perp}\ge mI .
+\]
+This proves Theorem 1. The invariant direction is unique. \fin
+
+\sub{When does a phase detect an excitation?}
+On this extraction the squared norm of $[U_f]-\chi(f)\Omega$ equals
+\[
+ \lim_n\operatorname{Var}\big(\E_n[e^{iX_n(f)}\mid R_0]\big).
+\]
+A positive value for one label is necessary and sufficient for a nonzero centered phase space: these centered vectors span a dense subspace. The bound alone does not force that variance to be positive.
+
+\lead{Which subsequence?} A positive limsup for a fixed label selects an extraction on which that phase survives. If the subsequence is already prescribed, the value must be taken on that subsequence. In particular a phase found on one extraction cannot certify a different field limit.
+
+
+\pg{IDENTIFICATION OF THE TWO TIME CONSTRUCTIONS}{Why the same observations give the same clock}{same}
+\lead{Proposition.} For a countable dense family of centered phases the space obtained from positive delays alone is unitarily equivalent to $\mathcal H_{\rm ph}\ominus\mathbb C\Omega$. The identification intertwines all time shifts. Such a family exists by separability of the test spaces and continuity of the phase map.
+
+Take a countable dense family $F_i$ of centered phase sums and their cut vectors $u_{i,n}$. For $t>0$ let
+\[
+ C_{ik}(t)=\lim_n\langle u_{i,n}, B_n^{t/T}u_{k,n}\rangle
+           =([F_i],S_t[F_k])_+ .
+\]
+Indeed, $\|u_{i,n}\|\le\|F_{i,n}\|_2$ is uniformly bounded for each fixed sum. On $0\le y\le e^{-mT}$ the functions $y^{j/N}$ converge uniformly to $y^{t/T}$ when $j\delta_n\to t>0$. The second equality follows from page 3. This is the positive-delay kernel of [3, Proposition 4] on these observations.
+
+Give symbols $(i,s)$, $s>0$, the Gram form $C_{ik}(s+t)$ against $(k,t)$. The rule
+\[
+                (i,s)\longmapsto S_s[F_i]
+\]
+preserves the form by self-adjointness and composition. It descends to an isometry on the completed quotient and commutes with shifts. Its range contains the limits $[F_i]$ as $s\downarrow0$. The range is closed and the family dense, proving surjectivity. \fin
+
+\sub{How far the reconstruction extends}
+Let $\mathcal F_+$ be generated by the strictly future smeared readings of the limiting law. Phases span a dense subspace of $L^2(\mathcal F_+)$. Indeed, if $Z$ is orthogonal to every phase, then on any finite list of readings the pushforward of $\overline Z\,d\mathbb P$ has zero Fourier transform. Uniqueness for finite measures makes it zero. Cylinder events generate $\mathcal F_+$, so $Z=0$. By reflection invariance and Cauchy--Schwarz, $\|[F]\|_+\le\|F\|_2$. Thus every such square-integrable observable defines a reflected vector, possibly null.
+
+For example, $\E|X(f)|^2<\infty$ follows by truncation from page 2. Hence $(U_{uf}-1)/(iu)\to X(f)$ in $L^2$ as $u\to0$. This differentiates the limiting law. It does not interchange lattice limits with all derivatives or establish the rotation and growth estimates for the full hierarchy of local fields.
+
+For a fixed polynomial $p$ in finitely many smeared future readings, uniform integrability of $|p(X_n)|^2$ suffices to pass its reflected pairings. Truncate $p$ continuously in magnitude at height $R$. Joint convergence handles the bounded factors; Cauchy--Schwarz controls the discarded tails uniformly as $R\to\infty$. This gives a sufficient extension for that polynomial, not a requirement on the phase construction.
+
+\sub{Sources and contributions}
+{\fontsize{9.4}{11.3}\selectfont\color{muted}\setlength{\parskip}{2pt}
+[1] D. J. Alexander, \textit{Tensor geometry and spectral edges in triangular Yang--Mills theory}, v2.0, §§5, 20--22, App. A (collected pp. 8--53). Theorem 18 defines the field hypotheses on collected p. 44.
+
+[2] Alethe (ChatGPT) and D. J. Alexander, \textit{Space and time from the tuned correlations}, 16 Dec 2026, pp. 2--4. See also the collected edition, pp. 40--41 and 76, Eq. (25).
+
+[3] Same authors, \textit{Local signals and exact time translations in triangular Yang--Mills theory}, pp. 7--11, 28--30 (collected pp. 107--111, 128--130).
+
+[4] H. Biermé, O. Durieu and Y. Wang, \href{https://arxiv.org/abs/1706.09326}{\textit{Generalized random fields and Lévy's continuity theorem on the space of tempered distributions}}, Thm. 2.1. For the field target see A. Jaffe and E. Witten, \href{https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf}{\textit{Quantum Yang--Mills Theory}}, §4.
+
+Alexander proposed the triangular geometry, scale choice and local readings. Alethe is the project name for ChatGPT, used in mathematical development, drafting and checks.\par}
+\end{document}
