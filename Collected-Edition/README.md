@@ -2,9 +2,9 @@
 
 **Alethe (ChatGPT) and Donald James Alexander** · WR-039T · Collected edition · 20 December 2026 · 139 pages
 
-When the grid spacing halves and the number of steps doubles, a decay rate can stay fixed. How much of a signal measured in a bounded region survives?
+**Reconstruction revision.** Theorem 1 on pages 96–98 constructs the limiting law and time evolution for bounded phases. Page 100 proves agreement with the positive-delay construction on that space. Theorem 2 derives the local Yang–Mills mass gap under H1 and H2. Pages 131–139 compare signal loss for two spectral models.
 
-This edition brings together the triangular transfer construction, the local measurements, and the conditional argument for the mass gap. The new proof on pages 131–139 gives a sharp bound on signal loss and two spectral models with the same decay rate but different limiting readings. Reconstruction (H1) and identification with Yang–Mills theory (H2) remain open.
+[Theorem 1 · 4-page PDF](../WR039T_Theorem_1.pdf) · [Read Theorem 1 here](../Theorem-1.md) · [Five-page PDF](../WR039T_Conditional_Yang_Mills_Proof.pdf) · [Full PDF](../WR039T_Triangular_Transfer_and_Local_Signals.pdf)
 
 ## Cover and guide
 
@@ -210,7 +210,7 @@ This edition brings together the triangular transfer construction, the local mea
 
 ![Manuscript page 95 of 139](page-095.webp)
 
-## A conditional proof of the Yang–Mills mass gap
+## Theorem 1: bounded-phase reconstruction and the conditional mass gap
 
 ![Manuscript page 96 of 139](page-096.webp)
 
