@@ -2,6 +2,25 @@
 
 **Donald James Alexander** · WR-039T · Research preprint · Version 2.0 · 20 December 2026
 
+## The local mass gap in WR-039T · 93-page combined edition
+
+**Alethe (ChatGPT) and Donald James Alexander** · 20 December 2026
+
+[Read the complete manuscript and evidence (PDF)](WR039T_Proof_and_Evidence.pdf)
+
+Which part of the transfer spectrum can a local measurement detect as the lattice gets finer? The first five pages connect the triangular translations to the fixed-distance measurement. The local mass-gap result is conditional on the reconstruction and Yang–Mills identification in Theorem 18 (PDF page 42). The measurements on page 61 use a single lattice size.
+
+| PDF pages | Contents |
+| --- | --- |
+| 1–5 | Combined argument and hypotheses |
+| 6–51 | Tensor geometry and spectral edges |
+| 52–60 | Local fields at fixed distance |
+| 61 | Local curvature measurements, controls and repeat plot |
+| 62–76 | The prescribed spectral gap under infinite refinement |
+| 77–93 | Local fields and stress on the triangular sequence |
+
+## Original 46-page preprint
+
 [Read the complete 46-page paper in this repository](WR039_Triangular_Yang_Mills.pdf)
 
 A positive transfer operator on two orthogonal triangular planes leads to two questions. What is the lowest energy retained under refinement? Which energies can be detected by observables in a bounded region?
@@ -37,4 +56,4 @@ SHA-256 of the PDF:
 
     35a5b6fdebb396cdc33b6b89adf4a67917311b5829d97d3770924c1bd795f5f6
 
-The [checksum file](SHA256SUMS.txt) identifies the main paper, supplement and its source archive. Page 45 records contributions and AI assistance.
+The [checksum file](SHA256SUMS.txt) identifies the combined edition, the main paper, the supplement and its source archive. Page 45 records contributions and AI assistance.
