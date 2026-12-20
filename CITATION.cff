@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "Please cite the preprint using the title, author, and version below."
+title: "Tensor geometry and spectral edges in triangular Yang–Mills theory"
+authors:
+  - family-names: "Alexander"
+    given-names: "Donald James"
+version: "2.0"
+date-released: 2026-12-20
+url: "https://wr039t-triangular-yang-mills.retrocat64.chatgpt.site/"
+preferred-citation:
+  type: unpublished
+  title: "Tensor geometry and spectral edges in triangular Yang–Mills theory"
+  authors:
+    - family-names: "Alexander"
+      given-names: "Donald James"
+  year: 2026
+  month: 12
+  version: "2.0"
+  notes: "WR-039T research preprint, 46 pages, 20 December 2026."
+  url: "https://wr039t-triangular-yang-mills.retrocat64.chatgpt.site/"
