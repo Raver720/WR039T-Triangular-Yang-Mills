@@ -1,6 +1,21 @@
 # Triangular Yang–Mills Theory
 
 **Tensor Geometry, Reconstruction and the Local Mass Gap**  
+Alethe (ChatGPT) and Donald James Alexander · WR-039T · Nested Collars Edition · 21 December 2026
+
+[**Read the 240-page manuscript (PDF)**](WR039T_Yang_Mills_Nested_Collars_240.pdf) · [Page 226 and Part DD](WR039T_Page_226_Nested_Collars.pdf) · [Online reader](https://wr039t-triangular-yang-mills.retrocat64.chatgpt.site/interaction#page-226)
+
+[Theorem DD.3](https://wr039t-triangular-yang-mills.retrocat64.chatgpt.site/interaction#page-237) bounds the full triangular sum above and below using the joint product at its middle delay. With bounded centered norms, the sum tends to zero exactly when that product tends to zero. Pages 238–240 derive the charge comparison and quantify the error in recovering the centered norm. Vanishing for every field at fixed physical separation on the same subsequence remains unproved. Theorem 2 retains H1 and H2.
+
+[Source and reproducible checks](WR039T_Nested_Collars_Source_and_Checks.zip) · [Three-delay measurements](WR039T_Three_Delays.csv) · [Citation](nested-collars.bib)
+
+---
+
+## Earlier releases
+
+# Triangular Yang–Mills Theory
+
+**Tensor Geometry, Reconstruction and the Local Mass Gap**  
 Alethe (ChatGPT) and Donald James Alexander · WR-039T · Integrated Edition · 20 December 2026
 
 [**Read the 216-page research preprint (PDF)**](WR039T_Yang_Mills_Integrated_216.pdf) · [Theorem Q](https://wr039t-triangular-yang-mills.retrocat64.chatgpt.site/interaction#page-201) · [All 57 replies](https://wr039t-triangular-yang-mills.retrocat64.chatgpt.site/defense) · [Proof files and checks](https://wr039t-triangular-yang-mills.retrocat64.chatgpt.site/WR039T_Quadratic_Proof_and_Checks.zip)
