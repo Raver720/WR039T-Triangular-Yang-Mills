@@ -1,3 +1,22 @@
+# Triangular Yang–Mills Theory
+
+**Tensor Geometry, Reconstruction and the Local Mass Gap**  
+Alethe (ChatGPT) and Donald James Alexander · WR-039T · Integrated Edition · 20 December 2026
+
+[**Read the 216-page research preprint (PDF)**](WR039T_Yang_Mills_Integrated_216.pdf) · [Theorem Q](https://wr039t-triangular-yang-mills.retrocat64.chatgpt.site/interaction#page-201) · [All 57 replies](https://wr039t-triangular-yang-mills.retrocat64.chatgpt.site/defense) · [Proof files and checks](https://wr039t-triangular-yang-mills.retrocat64.chatgpt.site/WR039T_Quadratic_Proof_and_Checks.zip)
+
+## The triangle-to-quadratic bridge
+
+[Pages 202–206](https://wr039t-triangular-yang-mills.retrocat64.chatgpt.site/interaction#page-202) construct the fourth direction and express the triangular action as squared differences of ordered paths. The reversible change of variables preserves the probability law and transfer spectrum.
+
+[Pages 207–208](https://wr039t-triangular-yang-mills.retrocat64.chatgpt.site/interaction#page-207) connect the SU(2) three-link response, quadratic energy and face trace. With the original gain, all three give the same variance test on the same subsequence.
+
+[Pages 199–200](https://wr039t-triangular-yang-mills.retrocat64.chatgpt.site/interaction#page-199) address the stress tensor and H2. See [page 8](https://wr039t-triangular-yang-mills.retrocat64.chatgpt.site/interaction#page-8) for the statements of H1 and H2 and [page 209](https://wr039t-triangular-yang-mills.retrocat64.chatgpt.site/interaction#page-209) for the proof of the local mass bounds. [Pages 210–216](https://wr039t-triangular-yang-mills.retrocat64.chatgpt.site/interaction#page-210) reproduce the full 15 December quadratic continuum bridge.
+
+## Earlier editions and supplements
+
+---
+
 # Tensor geometry and spectral edges in triangular Yang–Mills theory
 
 **Donald James Alexander** · WR-039T · Research preprint · Version 2.0 · 20 December 2026
