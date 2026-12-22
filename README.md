@@ -111,3 +111,15 @@ SHA-256 of the PDF:
     35a5b6fdebb396cdc33b6b89adf4a67917311b5829d97d3770924c1bd795f5f6
 
 The [checksum file](SHA256SUMS.txt) identifies the combined edition, the main paper, the supplement and its source archive. Page 45 records contributions and AI assistance.
+
+## License
+
+Copyright © 2026 Donald James Alexander. As of 22 December 2026, the author
+offers the original WR-039T manuscripts, research, software, checks and
+supporting materials under the [MIT + NO CLAUDE License](LICENSE)
+(`MITNC-1.0`, SPDX expression `LicenseRef-MITNC-1.0`). Section 2 defines
+excluded parties, including Anthropic, and the redistribution conditions.
+
+This grant covers only material the author has the right to license.
+Third-party material and separately owned contributions retain their
+own terms. Prior grants are unaffected.

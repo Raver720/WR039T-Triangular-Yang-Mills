@@ -7,6 +7,7 @@ authors:
 version: "2.0"
 date-released: 2026-12-20
 url: "https://wr039t-triangular-yang-mills.retrocat64.chatgpt.site/"
+license-url: "https://github.com/Raver720/WR039T-Triangular-Yang-Mills/blob/main/LICENSE"
 preferred-citation:
   type: unpublished
   title: "Tensor geometry and spectral edges in triangular Yang–Mills theory"
