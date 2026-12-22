@@ -304,3 +304,14 @@
 
 ![Manuscript page 139 of 139](page-139.webp)
 
+## License
+
+Copyright © 2026 Donald James Alexander. As of 22 December 2026, the author
+offers the original WR-039T manuscripts, research, software, checks and
+supporting materials under the [MIT + NO CLAUDE License](../LICENSE)
+(`MITNC-1.0`, SPDX expression `LicenseRef-MITNC-1.0`). Section 2 defines
+excluded parties, including Anthropic, and the redistribution conditions.
+
+This grant covers only material the author has the right to license.
+Third-party material and separately owned contributions retain their
+own terms. Prior grants are unaffected.
